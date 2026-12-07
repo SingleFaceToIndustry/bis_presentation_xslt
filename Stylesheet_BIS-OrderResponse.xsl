@@ -296,6 +296,17 @@ padding-top:1vw;
                   <xsl:value-of select="cbc:CustomerReference"/>
                   <br/>
                 </p>
+                <xsl:if test="cbc:DocumentCurrencyCode">
+                  <p align="left">
+                    <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir76-007'"/>
+<xsl:with-param name="Colon-Suffix" select="'false'"/>
+</xsl:call-template></b>
+                    <br/>
+                    <xsl:value-of select="cbc:DocumentCurrencyCode"/>
+                    <br/>
+                  </p>
+                </xsl:if>
               </div>
             </div>
             <!--End of Order Header Information-->
@@ -356,6 +367,15 @@ padding-top:1vw;
                       <xsl:apply-templates select="cac:Delivery/cac:PromisedDeliveryPeriod/cbc:StartDate"/>
                     </p>
                   </xsl:if>
+                  <xsl:if test="cac:Delivery/cac:PromisedDeliveryPeriod/cbc:StartTime">
+                    <p>
+                      <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir76-p010'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+                      <xsl:apply-templates select="cac:Delivery/cac:PromisedDeliveryPeriod/cbc:StartTime"/>
+                    </p>
+                  </xsl:if>
                   <xsl:if test="cac:Delivery/cac:PromisedDeliveryPeriod/cbc:EndDate">
                     <p>
                       <b>
@@ -365,6 +385,15 @@ padding-top:1vw;
                         </xsl:call-template>
                       </b>
                       <xsl:apply-templates select="cac:Delivery/cac:PromisedDeliveryPeriod/cbc:EndDate"/>
+                    </p>
+                  </xsl:if>
+                  <xsl:if test="cac:Delivery/cac:PromisedDeliveryPeriod/cbc:EndTime">
+                    <p>
+                      <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir76-p011'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+                      <xsl:apply-templates select="cac:Delivery/cac:PromisedDeliveryPeriod/cbc:EndTime"/>
                     </p>
                   </xsl:if>
                 </p>

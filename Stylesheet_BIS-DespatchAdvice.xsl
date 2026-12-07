@@ -370,8 +370,8 @@ padding-top:1vw;
 					<xsl:apply-templates select="cac:DespatchSupplierParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity"/>
 					<br/>
 					</xsl:if>
-					<xsl:if test="cac:DespatchSupplierParty/cac:Party/cac:PostalAddress/cbc:AddressLine/cbc:Line">
-					<xsl:apply-templates select="cac:DespatchSupplierParty/cac:Party/cac:PostalAddress/cbc:AddressLine/cbc:Line"/>
+					<xsl:if test="cac:DespatchSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line">
+					<xsl:apply-templates select="cac:DespatchSupplierParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line"/>
 					<br/>
 					</xsl:if>
 					<xsl:if test="cac:DespatchSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode">
@@ -482,8 +482,8 @@ padding-top:1vw;
 					<xsl:apply-templates select="cac:DeliveryCustomerParty/cac:Party/cac:PostalAddress/cbc:CountrySubentity"/>
 					<br/>
 					</xsl:if>
-					<xsl:if test="cac:DeliveryCustomerParty/cac:Party/cac:PostalAddress/cbc:AddressLine/cbc:Line">
-					<xsl:apply-templates select="cac:DeliveryCustomerParty/cac:Party/cac:PostalAddress/cbc:AddressLine/cbc:Line"/>
+					<xsl:if test="cac:DeliveryCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line">
+					<xsl:apply-templates select="cac:DeliveryCustomerParty/cac:Party/cac:PostalAddress/cac:AddressLine/cbc:Line"/>
 					<br/>
 					</xsl:if>
 					<xsl:if test="cac:DeliveryCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode">
@@ -497,6 +497,37 @@ padding-top:1vw;
                 </xsl:call-template>
                 <xsl:apply-templates select="cac:DeliveryCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"/>
                <br/>
+              <xsl:if test="cac:DeliveryCustomerParty/cac:DeliveryContact">
+                <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir16-contact'"/>
+<xsl:with-param name="Colon-Suffix" select="'false'"/>
+</xsl:call-template></b>
+                <br/>
+                <xsl:if test="cac:DeliveryCustomerParty/cac:DeliveryContact/cbc:Name">
+                  <xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir16-024'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
+                  <xsl:apply-templates select="cac:DeliveryCustomerParty/cac:DeliveryContact/cbc:Name"/>
+                  <br/>
+                </xsl:if>
+                <xsl:if test="cac:DeliveryCustomerParty/cac:DeliveryContact/cbc:Telephone">
+                  <xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir16-027'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
+                  <xsl:apply-templates select="cac:DeliveryCustomerParty/cac:DeliveryContact/cbc:Telephone"/>
+                  <br/>
+                </xsl:if>
+                <xsl:if test="cac:DeliveryCustomerParty/cac:DeliveryContact/cbc:ElectronicMail">
+                  <xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir16-028'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
+                  <xsl:apply-templates select="cac:DeliveryCustomerParty/cac:DeliveryContact/cbc:ElectronicMail"/>
+                  <br/>
+                </xsl:if>
+              </xsl:if>
               </p>
             </div>
             <div class="col-3">  <!--Inserting Buyer Customer Party-->
@@ -522,7 +553,7 @@ padding-top:1vw;
                   </xsl:call-template>
                 </b>
                 <br/>
-                <xsl:apply-templates select="cac:OriginatorCustomerParty"/>
+                <xsl:call-template name="OriginatorParty"/>
                 <br/>
               </p>
             </div>     

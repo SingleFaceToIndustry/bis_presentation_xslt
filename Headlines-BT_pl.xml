@@ -2714,4 +2714,46 @@ Jeśli identyfikacja płatności ma być zmapowana do pola Identyfikacja od Pocz
 	<BusinessTerm id="tir16-header">
 		<TermName>Awizo wysyłki</TermName>
 	</BusinessTerm>
+	<BusinessTerm id="tir01-p042">
+		<TermName>Godzina rozpoczęcia okresu</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p043">
+		<TermName>Godzina zakończenia okresu</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p044">
+		<TermName>Odniesienie do projektu</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p45">
+		<TermName>Odniesienie do katalogu</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p46">
+		<TermName>Identyfikator produktu nadany przez producenta</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p47">
+		<TermName>Żądany priorytet wysyłki</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p064">
+		<TermName>Odniesienie do pozycji oferty</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-p010">
+		<TermName>Godzina rozpoczęcia okresu</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-p011">
+		<TermName>Godzina zakończenia okresu</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-p002">
+		<TermName>Identyfikator pozycji zastępczej</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-007">
+		<TermName>Waluta dokumentu</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="Order_Shipment">
+		<TermName>Przesyłka</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="Order_ShipmentID">
+		<TermName>Identyfikator przesyłki</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir19-certificateissuer">
+		<TermName>Wystawca certyfikatu</TermName>
+	</BusinessTerm>
 </SemanticModel>

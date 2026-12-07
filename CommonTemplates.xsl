@@ -662,6 +662,29 @@
           <xsl:apply-templates select="cac:Party/cac:PartyLegalEntity/cbc:RegistrationName"/>
         </small>
       </xsl:if>
+    
+      <xsl:if test="cac:Party/cac:PartyLegalEntity/cac:RegistrationAddress">
+        <br/>
+        <small>
+          <xsl:choose>
+            <xsl:when test="local-name(.) = 'AccountingCustomerParty'">
+              <xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-160'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
+            </xsl:when>
+            <xsl:otherwise>
+              <xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-045'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
+            </xsl:otherwise>
+          </xsl:choose>
+          <xsl:apply-templates select="cac:Party/cac:PartyLegalEntity/cac:RegistrationAddress/cbc:CityName"/>
+          <xsl:if test="cac:Party/cac:PartyLegalEntity/cac:RegistrationAddress/cbc:CityName !='' and cac:Party/cac:PartyLegalEntity/cac:RegistrationAddress/cac:Country !=''">,&#160;</xsl:if>
+          <xsl:apply-templates select="cac:Party/cac:PartyLegalEntity/cac:RegistrationAddress/cac:Country"/>
+        </small>
+      </xsl:if>
     </xsl:if>
     <!--Party VAT registration: -->
     <xsl:if test="cac:Party/cac:PartyTaxScheme">
@@ -982,6 +1005,7 @@
 					</xsl:if>
       </small>
     </xsl:if>
+    <xsl:apply-templates select="cac:OriginatorCustomerParty/cac:Party/cac:PostalAddress"/>
     <br/>
     <xsl:apply-templates select="cac:OriginatorCustomerParty/cac:Party/cac:Contact" mode="OrderGenericContact"/>
   </xsl:template>
@@ -1186,6 +1210,14 @@
           <xsl:apply-templates select="cac:DeliveryParty/cac:PartyName/cbc:Name"/>
           <br/>
         </xsl:if>
+        <xsl:if test="cac:DeliveryLocation/cbc:Name">
+          <xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p028'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
+          <xsl:apply-templates select="cac:DeliveryLocation/cbc:Name"/>
+          <br/>
+        </xsl:if>
         <xsl:if test="cac:DeliveryLocation/cbc:ID">
           <xsl:call-template name="LabelName">
             <xsl:with-param name="BT-ID" select="'BT-71'"/>
@@ -1207,6 +1239,57 @@
       </xsl:if>
       <xsl:if test="cac:DeliveryParty/cac:PostalAddress">
         <xsl:call-template name="FinalDeliveryAddress"/>
+      </xsl:if>
+    <xsl:if test="cac:Despatch/cbc:RequestedDespatchDate or cac:Despatch/cbc:RequestedDespatchTime">
+        <br/>
+        <xsl:if test="cac:Despatch/cbc:RequestedDespatchDate">
+          <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p053'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+          <xsl:apply-templates select="cac:Despatch/cbc:RequestedDespatchDate"/>
+          <br/>
+        </xsl:if>
+        <xsl:if test="cac:Despatch/cbc:RequestedDespatchTime">
+          <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p054'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+          <xsl:apply-templates select="cac:Despatch/cbc:RequestedDespatchTime"/>
+          <br/>
+        </xsl:if>
+      </xsl:if>
+      <xsl:if test="cac:Shipment">
+        <br/>
+        <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'Order_Shipment'"/>
+<xsl:with-param name="Colon-Suffix" select="'false'"/>
+</xsl:call-template></b>
+        <br/>
+        <xsl:if test="cac:Shipment/cbc:ID">
+          <xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'Order_ShipmentID'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
+          <xsl:apply-templates select="cac:Shipment/cbc:ID"/>
+          <br/>
+        </xsl:if>
+        <xsl:if test="cac:Shipment/cbc:ShippingPriorityLevelCode">
+          <xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p47'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
+          <xsl:apply-templates select="cac:Shipment/cbc:ShippingPriorityLevelCode"/>
+          <br/>
+        </xsl:if>
+        <xsl:if test="cac:Shipment/cac:TransportHandlingUnit/cbc:ShippingMarks">
+          <xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p036'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
+          <xsl:apply-templates select="cac:Shipment/cac:TransportHandlingUnit/cbc:ShippingMarks"/>
+          <br/>
+        </xsl:if>
       </xsl:if>
     </p>
   </xsl:template>
@@ -1241,7 +1324,7 @@
 <xsl:with-param name="BT-ID" select="'tir16-p046'"/>
 <xsl:with-param name="Colon-Suffix" select="'true'"/>
 </xsl:call-template>
-<xsl:apply-templates select="cac:Delivery/cac:Despatch/cac:DespatchAddress/cbc:ID"/>
+<xsl:apply-templates select="cac:Delivery/cac:Despatch/cac:DespatchAddress/cbc:ID"/><xsl:if test="cac:Delivery/cac:Despatch/cac:DespatchAddress/cbc:ID/@schemeID !=''">&#160;[<xsl:value-of select="cac:Delivery/cac:Despatch/cac:DespatchAddress/cbc:ID/@schemeID"/>]</xsl:if>
 <br/>
 </xsl:if>
 <xsl:if test="cac:Delivery/cac:Despatch/cac:DespatchAddress/cbc:StreetName">
@@ -1337,7 +1420,7 @@
 </xsl:call-template>
 <br/>
 </b>
-<xsl:apply-templates select="cac:Attachment/cbc:EmbeddedDocumentBinaryObject"/>
+<!-- Embedded content is not displayed, only mime code and file name -->
  [
 <xsl:apply-templates select="cac:Attachment/cbc:EmbeddedDocumentBinaryObject/@mimeCode"/>
 ]  [
@@ -1527,6 +1610,13 @@
 </xsl:call-template>
 <xsl:call-template name="DeliveryParty"/>
 <br/>
+</xsl:if>
+<xsl:if test="cac:Delivery/cac:DeliveryParty/cac:PostalAddress">
+<b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'Order_FinalDeliveryAddress'"/>
+<xsl:with-param name="Colon-Suffix" select="'false'"/>
+</xsl:call-template></b>
+<xsl:apply-templates select="cac:Delivery/cac:DeliveryParty/cac:PostalAddress"/>
 </xsl:if>
 </xsl:if>
 <xsl:if test="cac:Delivery/cac:Despatch">
@@ -1954,8 +2044,8 @@
       <xsl:if test="cbc:NameCode/@listID">
 			  (<xsl:apply-templates select="cbc:NameCode/@listID"/>)
 			</xsl:if>
-			<xsl:if test="cbc:NameCode/@listID">
-			  (<xsl:apply-templates select="cbc:NameCode/@listversionID"/>)
+			<xsl:if test="cbc:NameCode/@listVersionID">
+			  (<xsl:apply-templates select="cbc:NameCode/@listVersionID"/>)
 			</xsl:if>)
 		</xsl:if>
 		= <xsl:apply-templates select="cbc:Value"/>
@@ -2243,6 +2333,7 @@
 <xsl:with-param name="Colon-Suffix" select="'true'"/>
 </xsl:call-template>
 <xsl:apply-templates select="cbc:NameCode"/>
+<xsl:if test="cbc:NameCode/@listID">&#160;[<xsl:apply-templates select="cbc:NameCode/@listID"/>]</xsl:if>
 )
 </xsl:if>
 =
@@ -2868,7 +2959,7 @@
                 <xsl:with-param name="Colon-Suffix" select="'true'"/>
               </xsl:call-template>
             </b>
-            <xsl:apply-templates select="cac:Attachment/cbc:EmbeddedDocumentBinaryObject"/>
+            <!-- Embedded content is not displayed, only mime code and file name -->
             <xsl:choose>
               <xsl:when test="cac:Attachment/cbc:EmbeddedDocumentBinaryObject/@mimeCode !=''">
                 <small>&#160;[<xsl:apply-templates select="cac:Attachment/cbc:EmbeddedDocumentBinaryObject/@mimeCode"/>]</small>
@@ -2977,6 +3068,14 @@
             </b>
             <xsl:apply-templates select="cbc:CertificateType"/>
             <br/>
+			<xsl:if test="cac:IssuerParty/cac:PartyName/cbc:Name">
+            <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir19-certificateissuer'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+            <xsl:apply-templates select="cac:IssuerParty/cac:PartyName/cbc:Name"/>
+            <br/>
+          </xsl:if>
 			<xsl:if test="cbc:Remarks">
 				<xsl:apply-templates select="cbc:Remarks" mode="CatalogueLineItem"/>
           </xsl:if>
@@ -3118,6 +3217,14 @@
             <xsl:apply-templates select="cac:Item/cac:BuyersItemIdentification/cbc:ID"/>
             <br/>
           </xsl:if>
+          <xsl:if test="cac:Item/cac:ManufacturersItemIdentification/cbc:ID">
+            <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p46'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+            <xsl:apply-templates select="cac:Item/cac:ManufacturersItemIdentification/cbc:ID"/>
+            <br/>
+          </xsl:if>
           <xsl:if test="cac:Item/cbc:Description">
             <b>
               <xsl:call-template name="LabelName">
@@ -3139,6 +3246,14 @@
               </xsl:call-template>
             </b>
             <xsl:apply-templates select="../cbc:Note"/>
+            <br/>
+          </xsl:if>
+          <xsl:if test="../cac:QuotationLineReference/cbc:LineID">
+            <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p064'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+            <xsl:apply-templates select="../cac:QuotationLineReference/cbc:LineID"/>
             <br/>
           </xsl:if>
           <xsl:if test="cac:Item/cac:CommodityClassification">
@@ -3202,7 +3317,7 @@
                 <xsl:with-param name="BT-ID" select="'tir01-121'"/>
                 <xsl:with-param name="Colon-Suffix" select="'true'"/>
               </xsl:call-template>
-              <xsl:apply-templates select="cac:OriginatorParty/cac:PartyIdentification/cbc:ID"/>
+              <xsl:apply-templates select="cac:OriginatorParty/cac:PartyIdentification/cbc:ID"/><xsl:if test="cac:OriginatorParty/cac:PartyIdentification/cbc:ID/@schemeID !=''">&#160;[<xsl:apply-templates select="cac:OriginatorParty/cac:PartyIdentification/cbc:ID/@schemeID"/>]</xsl:if>
             </xsl:if>
             <br/>
           </xsl:if>
@@ -3211,6 +3326,15 @@
           </xsl:if>
           <xsl:if test="cac:Item/cac:ItemInstance">
             <xsl:apply-templates select="cac:Item/cac:ItemInstance"/>
+          </xsl:if>
+          <xsl:if test="cac:Delivery/cbc:ID">
+            <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p037'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+            <xsl:apply-templates select="cac:Delivery/cbc:ID"/>
+            <xsl:if test="cac:Delivery/cbc:ID/@schemeID !=''">&#160;[<xsl:apply-templates select="cac:Delivery/cbc:ID/@schemeID"/>]</xsl:if>
+            <br/>
           </xsl:if>
           <xsl:if test="cac:Delivery/cac:DeliveryLocation">
            <xsl:apply-templates select="cac:Delivery/cac:DeliveryLocation" mode="Orderlineaddress"/>
@@ -3243,7 +3367,7 @@
                 <xsl:with-param name="Colon-Suffix" select="'true'"/>
               </xsl:call-template>
             </b>
-            <xsl:apply-templates select="cac:Price/cbc:BaseQuantity"/>
+            <xsl:apply-templates select="cac:Price/cbc:BaseQuantity"/><xsl:if test="cac:Price/cbc:BaseQuantity/@unitCode !=''">&#160;<xsl:value-of select="cac:Price/cbc:BaseQuantity/@unitCode"/></xsl:if>
           </small>
         </xsl:if>
       </td>
@@ -3311,6 +3435,14 @@
         <br/>
         <small>
           <xsl:apply-templates select="../cbc:Note"/>
+          <xsl:if test="cbc:Note">
+            <br/>
+            <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir76-204'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+            <xsl:apply-templates select="cbc:Note"/>
+          </xsl:if>
         </small>
       </td>
       <td align="left">
@@ -3336,7 +3468,7 @@
                 <xsl:with-param name="Colon-Suffix" select="'true'"/>
               </xsl:call-template>
             </b>
-            <xsl:apply-templates select="cbc:MaximumBackorderQuantity"/>
+            <xsl:apply-templates select="cbc:MaximumBackorderQuantity"/><xsl:if test="cbc:MaximumBackorderQuantity/@unitCode !=''">&#160;<xsl:value-of select="cbc:MaximumBackorderQuantity/@unitCode"/></xsl:if>
           </small>
         </xsl:if>
       </td>
@@ -3405,7 +3537,7 @@
                 <xsl:with-param name="Colon-Suffix" select="'true'"/>
               </xsl:call-template>
             </b>
-            <xsl:apply-templates select="cac:Price/cbc:BaseQuantity"/>
+            <xsl:apply-templates select="cac:Price/cbc:BaseQuantity"/><xsl:if test="cac:Price/cbc:BaseQuantity/@unitCode !=''">&#160;<xsl:value-of select="cac:Price/cbc:BaseQuantity/@unitCode"/></xsl:if>
           </small>
         </xsl:if>
       </td>
@@ -3414,6 +3546,14 @@
         <xsl:apply-templates select="../cac:SellerSubstitutedLineItem/cac:Item/cbc:Name"/>
         <br/>
         <small>
+          <xsl:if test="../cac:SellerSubstitutedLineItem/cbc:ID">
+            <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir76-p002'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+            <xsl:apply-templates select="../cac:SellerSubstitutedLineItem/cbc:ID"/>
+            <br/>
+          </xsl:if>
           <xsl:if test="../cac:SellerSubstitutedLineItem/cac:Item/cac:SellersItemIdentification/cbc:ID">
             <b>
               <xsl:call-template name="LabelName">
@@ -3579,45 +3719,34 @@
   <xsl:template match="cac:AdditionalItemProperty">
     <b>
       <xsl:call-template name="LabelName">
-        <xsl:with-param name="BT-ID" select="'BT-160'"/>
-        <xsl:with-param name="Colon-Suffix" select="'true'"/>
-      </xsl:call-template>
+<xsl:with-param name="BT-ID" select="'BT-160'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
     </b>
     <xsl:if test="cbc:ID">
-		<xsl:apply-templates select="cbc:ID"/>
-			<xsl:if test="cbc:ID/@schemeDataURI">
-      (  <xsl:apply-templates select="cbc:ID/@schemeDataURI"/>)
-      </xsl:if>
       <xsl:apply-templates select="cbc:ID"/>
-			<xsl:if test="cbc:ID/@schemeID">
-      (  <xsl:apply-templates select="cbc:ID/@schemeID"/>)
-      </xsl:if>
-      <xsl:apply-templates select="cbc:ID"/>
-			<xsl:if test="cbc:ID/@schemeVersionID">
-      (  <xsl:apply-templates select="cbc:ID/@schemeVersionID"/>)
-      </xsl:if>
+      <xsl:if test="cbc:ID/@schemeID or cbc:ID/@schemeVersionID">&#160;[<xsl:apply-templates select="cbc:ID/@schemeID"/><xsl:if test="cbc:ID/@schemeID and cbc:ID/@schemeVersionID">&#160;</xsl:if><xsl:apply-templates select="cbc:ID/@schemeVersionID"/>]</xsl:if>
+      <xsl:if test="cbc:ID/@schemeDataURI">&#160;(<xsl:apply-templates select="cbc:ID/@schemeDataURI"/>)</xsl:if>
       <br/>
-      </xsl:if>
+    </xsl:if>
     <xsl:apply-templates select="cbc:Name"/>
     <xsl:if test="cbc:NameCode">
-      (
-       <xsl:call-template name="LabelName">
-        <xsl:with-param name="BT-ID" select="'tir01-p024'"/>
-        <xsl:with-param name="Colon-Suffix" select="'true'"/>
-      </xsl:call-template>
-      <xsl:apply-templates select="cbc:NameCode"/>)
-		</xsl:if>
-		= <xsl:apply-templates select="cbc:Value"/>
+      (<xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p024'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template><xsl:apply-templates select="cbc:NameCode"/>
+      <xsl:if test="cbc:NameCode/@listID">&#160;[<xsl:apply-templates select="cbc:NameCode/@listID"/>]</xsl:if>)
+    </xsl:if>
+    = <xsl:apply-templates select="cbc:Value"/>
     <xsl:if test="cbc:ValueQuantity">
-
       (<xsl:apply-templates select="cbc:ValueQuantity"/>&#160;<xsl:apply-templates select="cbc:ValueQuantity/@unitCode"/>)
-		</xsl:if>
+    </xsl:if>
     <xsl:if test="cbc:ValueQualifier">
       <small>
         <xsl:call-template name="LabelName">
-          <xsl:with-param name="BT-ID" select="'tir01-p021'"/>
-          <xsl:with-param name="Colon-Suffix" select="'true'"/>
-        </xsl:call-template>
+<xsl:with-param name="BT-ID" select="'tir01-p021'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template>
         <xsl:apply-templates select="cbc:ValueQualifier"/>
       </small>
     </xsl:if>
@@ -3803,7 +3932,7 @@
                 <xsl:with-param name="Colon-Suffix" select="'true'"/>
               </xsl:call-template>
             </b>
-            <xsl:apply-templates select="cac:Price/cbc:BaseQuantity"/>
+            <xsl:apply-templates select="cac:Price/cbc:BaseQuantity"/><xsl:if test="cac:Price/cbc:BaseQuantity/@unitCode !=''">&#160;<xsl:value-of select="cac:Price/cbc:BaseQuantity/@unitCode"/></xsl:if>
           </small>
         </xsl:if>
       </td>
@@ -4348,9 +4477,9 @@
   <!--Periods from here-->
   <xsl:template match="cac:InvoicePeriod | cac:RequestedDeliveryPeriod | cac:PromisedDeliveryPeriod">
     <xsl:if test="cbc:StartDate">
-      <xsl:apply-templates select="cbc:StartDate"/>&#160;-&#160;</xsl:if>
+      <xsl:apply-templates select="cbc:StartDate"/><xsl:if test="cbc:StartTime">&#160;<xsl:apply-templates select="cbc:StartTime"/></xsl:if>&#160;-&#160;</xsl:if>
     <xsl:if test="cbc:EndDate">
-      <xsl:apply-templates select="cbc:EndDate"/>&#160;</xsl:if>
+      <xsl:apply-templates select="cbc:EndDate"/><xsl:if test="cbc:EndTime">&#160;<xsl:apply-templates select="cbc:EndTime"/></xsl:if>&#160;</xsl:if>
   </xsl:template>
   <!--Periods end-->
 </xsl:stylesheet>

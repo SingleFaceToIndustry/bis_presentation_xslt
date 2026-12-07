@@ -343,6 +343,28 @@ padding-top:1vw;
                   <xsl:value-of select="cbc:VersionID"/>
                   <br/>
                 </p>
+                <xsl:if test="cac:SourceCatalogueReference">
+                  <p align="left">
+                    <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir19-019'"/>
+<xsl:with-param name="Colon-Suffix" select="'false'"/>
+</xsl:call-template></b>
+                    <br/>
+                    <xsl:value-of select="cac:SourceCatalogueReference/cbc:ID"/>
+                    <br/>
+                  </p>
+                </xsl:if>
+                <xsl:if test="cac:TradingTerms/cbc:Information">
+                  <p align="left">
+                    <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir19-p019'"/>
+<xsl:with-param name="Colon-Suffix" select="'false'"/>
+</xsl:call-template></b>
+                    <br/>
+                    <xsl:apply-templates select="cac:TradingTerms/cbc:Information"/>
+                    <br/>
+                  </p>
+                </xsl:if>
               </div>
             </div>
             <!--End of Order Header Information-->
@@ -406,8 +428,8 @@ padding-top:1vw;
 					<xsl:apply-templates select="cac:ReceiverParty/cac:PostalAddress/cbc:CountrySubentity"/>
 					<br/>
 					</xsl:if>
-					<xsl:if test="cac:ReceiverParty/cac:PostalAddress/cbc:AddressLine/cbc:Line">
-					<xsl:apply-templates select="cac:ReceiverParty/cac:PostalAddress/cbc:AddressLine/cbc:Line"/>
+					<xsl:if test="cac:ReceiverParty/cac:PostalAddress/cac:AddressLine/cbc:Line">
+					<xsl:apply-templates select="cac:ReceiverParty/cac:PostalAddress/cac:AddressLine/cbc:Line"/>
 					<br/>
 					</xsl:if>
 					<xsl:if test="cac:ReceiverParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode">
@@ -470,7 +492,8 @@ padding-top:1vw;
                       <xsl:with-param name="Colon-Suffix" select="'false'"/>
                     </xsl:call-template>
                   </b>
-                  <xsl:call-template name="SellerContact_Order"/>
+                  <br/>
+                  <xsl:apply-templates select="cac:ContractorCustomerParty/cac:Party/cac:Contact" mode="OrderGenericContact"/>
                 </p>
               </xsl:if>
               </p>
@@ -535,8 +558,8 @@ padding-top:1vw;
 					<xsl:apply-templates select="cac:ProviderParty/cac:PostalAddress/cbc:CountrySubentity"/>
 					<br/>
 					</xsl:if>
-					<xsl:if test="cac:ProviderParty/cac:PostalAddress/cbc:AddressLine/cbc:Line">
-					<xsl:apply-templates select="cac:ProviderParty/cac:PostalAddress/cbc:AddressLine/cbc:Line"/>
+					<xsl:if test="cac:ProviderParty/cac:PostalAddress/cac:AddressLine/cbc:Line">
+					<xsl:apply-templates select="cac:ProviderParty/cac:PostalAddress/cac:AddressLine/cbc:Line"/>
 					<br/>
 					</xsl:if>
 					<xsl:if test="cac:ProviderParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode">
@@ -595,7 +618,7 @@ padding-top:1vw;
                 <p>
                   <b>
                     <xsl:call-template name="LabelName">
-                      <xsl:with-param name="BT-ID" select="'BG-9'"/>
+                      <xsl:with-param name="BT-ID" select="'BG-6'"/>
                       <xsl:with-param name="Colon-Suffix" select="'false'"/>
                     </xsl:call-template>
                   </b>

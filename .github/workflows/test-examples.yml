@@ -28,17 +28,22 @@ jobs:
 
     # Fails only on transformation errors. Add --strict to also fail on missing elements/business terms.
     - name: Run check_examples.py
-      run: python tests/check_examples.py --lang ${{ matrix.lang }} --report rapport-${{ matrix.lang }}.md
+      run: python tests/check_examples.py --lang ${{ matrix.lang }} --output testresultat-${{ matrix.lang }}
 
     - name: Add report to job summary
       if: always()
       run: |
-        if [ -f rapport-${{ matrix.lang }}.md ]; then cat rapport-${{ matrix.lang }}.md >> "$GITHUB_STEP_SUMMARY"; fi
+        if [ -f testresultat-${{ matrix.lang }}/rapport.md ]; then
+          cat testresultat-${{ matrix.lang }}/rapport.md >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Visualiseringarna finns i artefakten **testresultat-${{ matrix.lang }}** (öppna index.html)." >> "$GITHUB_STEP_SUMMARY"
+        fi
 
-    - name: Upload report
+    # index.html = report with every example's visualization embedded; html/ = one visualization per example
+    - name: Upload results and visualizations
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: rapport-${{ matrix.lang }}
-        path: rapport-${{ matrix.lang }}.md
+        name: testresultat-${{ matrix.lang }}
+        path: testresultat-${{ matrix.lang }}/
         if-no-files-found: ignore

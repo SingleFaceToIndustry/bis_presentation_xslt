@@ -2612,4 +2612,43 @@
 	<TermName>Leveransavisering</TermName>
 </BusinessTerm>
 
+	<BusinessTerm id="tir01-p042">
+		<TermName>Periodens starttid</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p043">
+		<TermName>Periodens sluttid</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p044">
+		<TermName>Projektreferens</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p46">
+		<TermName>Tillverkarens artikelnummer</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p47">
+		<TermName>Önskad sändningsprioritet</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p064">
+		<TermName>Offertradsreferens</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-p010">
+		<TermName>Periodens starttid</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-p011">
+		<TermName>Periodens sluttid</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-p002">
+		<TermName>Ersättningsradens identifierare</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-007">
+		<TermName>Dokumentvaluta</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="Order_Shipment">
+		<TermName>Sändning</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="Order_ShipmentID">
+		<TermName>Sändnings-ID</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir19-certificateissuer">
+		<TermName>Certifikatutfärdare</TermName>
+	</BusinessTerm>
 </SemanticModel>

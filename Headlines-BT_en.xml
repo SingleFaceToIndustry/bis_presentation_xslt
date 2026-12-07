@@ -3040,5 +3040,47 @@ If remittance information is to be mapped to the End To End Identification field
 	
 	
 	
+	<BusinessTerm id="tir01-p042">
+		<TermName>Period start time</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p043">
+		<TermName>Period end time</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p044">
+		<TermName>Project reference</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p45">
+		<TermName>Catalogue reference</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p46">
+		<TermName>Manufacturers item identifier</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p47">
+		<TermName>Requested shipping priority</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir01-p064">
+		<TermName>Quotation line reference</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-p010">
+		<TermName>Period start time</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-p011">
+		<TermName>Period end time</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-p002">
+		<TermName>Substituted line item identifier</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir76-007">
+		<TermName>Document currency</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="Order_Shipment">
+		<TermName>Shipment</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="Order_ShipmentID">
+		<TermName>Shipment identifier</TermName>
+	</BusinessTerm>
+	<BusinessTerm id="tir19-certificateissuer">
+		<TermName>Certificate issuer</TermName>
+	</BusinessTerm>
 </SemanticModel>
 

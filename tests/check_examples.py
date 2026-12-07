@@ -24,6 +24,7 @@ Exempel:
   python tests/check_examples.py
   python tests/check_examples.py --lang en --report tests/rapport.md
   python tests/check_examples.py --peppol-structure ../peppol-bis-invoice-3/structure ../poacc-upgrade-3/structure
+  python tests/check_examples.py --output testresultat   # index.html med inbäddade visualiseringar
   python tests/check_examples.py --strict     # exit 1 om något saknas
 
 Exitkod: 0 = inga transformationsfel (och med --strict: inget saknas), 1 = annars.
@@ -74,6 +75,16 @@ def default_lang():
     v = t.find(f"{{{XSL_NS}}}variable[@name='lang']")
     m = re.match(r"^'(.*)'$", (v.get("select") or "").strip()) if v is not None else None
     return m.group(1) if m else "?"
+
+
+def render_html(transform, doc):
+    """Transform and return the generated HTML as a string ('' on failure) and a list of errors."""
+    try:
+        result = transform(doc)
+    except etree.XSLTError as exc:
+        return "", [str(exc)]
+    errors = [str(e) for e in transform.error_log if e.level_name in ("ERROR", "FATAL")]
+    return str(result), errors
 
 
 def render_text(transform, doc):
@@ -152,9 +163,10 @@ def number_variants(v):
 def check_example(path, transform):
     doc = etree.parse(path)
     root = doc.getroot()
+    html, _ = render_html(transform, doc)
     base, errors = render_text(transform, doc)
     if errors:
-        return dict(file=path, errors=errors, items=[])
+        return dict(file=path, errors=errors, items=[], html=html)
     items = collect_items(root)
     values = defaultdict(int)
     for it in items:
@@ -196,7 +208,7 @@ def check_example(path, transform):
             node.getparent().remove(node)
         rtext, rerr = render_text(transform, rdoc)
         it["status"] = "indirekt" if (rerr or rtext != base) else "saknas"
-    return dict(file=path, errors=[], items=items)
+    return dict(file=path, errors=[], items=items, html=html)
 
 
 def load_expected(path):
@@ -324,6 +336,21 @@ def peppol_terms(dirs):
 
 # ---------------------------------------------------------------- report
 
+def esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+HTML_CSS = """
+body{font-family:Segoe UI,Helvetica,Arial,sans-serif;margin:24px auto;max-width:1200px;color:#222;padding:0 16px}
+h1{font-size:1.6em}h2{margin-top:2em;border-bottom:1px solid #ccc;padding-bottom:4px}h3{margin-top:1.4em}
+table{border-collapse:collapse;margin:8px 0}th,td{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top;font-size:.9em}
+th{background:#f3f3f2}td.num{text-align:right}code{font-size:.9em;background:#f6f6f6;padding:0 3px}
+.ok{color:#2e7d32}.warn{color:#b26a00}.err{color:#c62828;font-weight:bold}
+iframe{width:100%;height:900px;border:1px solid #999;background:#fff}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}nav a{margin-right:12px}
+"""
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="*", help="exempelfiler (standard: examples/*.xml)")
@@ -331,6 +358,9 @@ def main():
     ap.add_argument("--peppol-structure", nargs="+", metavar="DIR",
                     help="kataloger med Peppols strukturfiler, för BT-id på saknade element")
     ap.add_argument("--report", help="skriv rapporten (markdown) till denna fil")
+    ap.add_argument("--output", metavar="DIR",
+                    help="skriv index.html (rapport med inbäddade visualiseringar), rapport.md och "
+                         "visualiseringarna (html/<exempel>.html) till denna katalog")
     ap.add_argument("--strict", action="store_true", help="exit 1 om något element eller BT saknas")
     ap.add_argument("--expected", default=os.path.join(REPO, "tests", "expected_hidden.txt"),
                     help="fil med sökvägsmönster som får saknas (standard: tests/expected_hidden.txt)")
@@ -341,26 +371,21 @@ def main():
     transform = load_transform(args.lang)
     bt_map = peppol_terms(args.peppol_structure) if args.peppol_structure else {}
     expected = load_expected(args.expected)
+    run_time = time.strftime('%Y-%m-%d %H:%M')
 
-    out = []
-    w = out.append
-    w(f"# Test av exempelfiler mot Stylesheet_BIS-Combined.xsl\n")
-    w(f"Språk: `{lang}`. Körd {time.strftime('%Y-%m-%d %H:%M')}.\n")
-    w("Klassning: **visas** = värdet syns i utdata; **indirekt** = syns inte ordagrant men påverkar utdata "
-      "(kod som översätts, formaterat belopp, villkor); **saknas** = syns inte och påverkar inte utdata; "
-      "**väntat** = saknas men står i `tests/expected_hidden.txt`.\n")
-
+    # ------------------------------------------------------------ collect results
     failed = False
     any_missing = False
-    summary, details = [], []
+    results = []
     for f in files:
         t0 = time.time()
         res = check_example(f, transform)
-        name = os.path.basename(f)
+        res["name"] = os.path.basename(f)
+        res["html_name"] = os.path.splitext(res["name"])[0] + ".html"
         if res["errors"]:
             failed = True
-            summary.append(f"| {name} | TRANSFORMATIONSFEL | | | | | |")
-            details.append(f"\n## {name}\n\nTransformationsfel:\n\n" + "\n".join(f"- {e}" for e in res["errors"]))
+            print(f"{res['name']}: TRANSFORMATIONSFEL", file=sys.stderr)
+            results.append(res)
             continue
         items = res["items"]
         for i in items:
@@ -370,41 +395,68 @@ def main():
                     i["status"], i["reason"] = "väntat", r
         cnt = {s: sum(1 for i in items if i["status"] == s) for s in ("visas", "indirekt", "saknas", "väntat")}
         relevant = len(items) - cnt["väntat"]
-        pct = 100.0 * (cnt["visas"] + cnt["indirekt"]) / relevant if relevant else 100.0
-        summary.append(f"| {name} | {len(items)} | {cnt['visas']} | {cnt['indirekt']} | {cnt['väntat']} | "
-                       f"{cnt['saknas']} | {pct:.0f} % |")
+        res["cnt"] = cnt
+        res["pct"] = 100.0 * (cnt["visas"] + cnt["indirekt"]) / relevant if relevant else 100.0
         missing = OrderedDict()
         for i in items:
             if i["status"] == "saknas":
                 missing.setdefault(i["path"], []).append(i["value"])
+        res["missing"] = missing
         if missing:
             any_missing = True
-            details.append(f"\n## {name} – saknas i utdata ({cnt['saknas']} st, {len(missing)} unika sökvägar)\n")
-            hdr = "| Sökväg | BT | Exempelvärde | Antal |\n|---|---|---|---|" if bt_map else \
-                  "| Sökväg | Exempelvärde | Antal |\n|---|---|---|"
-            details.append(hdr)
-            for p, vals in missing.items():
-                v = vals[0] if len(vals[0]) <= 60 else vals[0][:57] + "..."
-                v = v.replace("|", "\\|")
-                if bt_map:
-                    details.append(f"| `{p}` | {bt_map.get(p, '')} | {v} | {len(vals)} |")
-                else:
-                    details.append(f"| `{p}` | {v} | {len(vals)} |")
-        print(f"{name}: {len(items)} st, visas {cnt['visas']}, indirekt {cnt['indirekt']}, "
+        results.append(res)
+        print(f"{res['name']}: {len(items)} st, visas {cnt['visas']}, indirekt {cnt['indirekt']}, "
               f"väntat {cnt['väntat']}, saknas {cnt['saknas']} ({time.time() - t0:.1f} s)", file=sys.stderr)
 
+    used, bt = check_business_terms()
+    n_used = len([u for u in used if not u.startswith("(")])
+    dyn = [u for u in used if u.startswith("(")]
+    codelists = check_codelists()
+    for r in bt.values():
+        if r["missing"] or r["empty"]:
+            any_missing = True
+    if any(codelists.values()):
+        any_missing = True
+
+    def short(v):
+        return v if len(v) <= 60 else v[:57] + "..."
+
+    # ------------------------------------------------------------ markdown
+    out = []
+    w = out.append
+    w("# Test av exempelfiler mot Stylesheet_BIS-Combined.xsl\n")
+    w(f"Språk: `{lang}`. Körd {run_time}.\n")
+    w("Klassning: **visas** = värdet syns i utdata; **indirekt** = syns inte ordagrant men påverkar utdata "
+      "(kod som översätts, formaterat belopp, villkor); **saknas** = syns inte och påverkar inte utdata; "
+      "**väntat** = saknas men står i `tests/expected_hidden.txt`.\n")
+    if args.output:
+        w("Visualiseringarna finns i `index.html` och i katalogen `html/` bredvid den här rapporten.\n")
     w("## Element och attribut\n")
     w("Täckning = (visas + indirekt) / (totalt − väntat).\n")
-    w("| Fil | Totalt | Visas | Indirekt | Väntat | Saknas | Täckning |\n|---|---|---|---|---|---|---|")
-    out.extend(summary)
-    out.extend(details)
-
-    used, bt = check_business_terms()
+    w("| Fil | Totalt | Visas | Indirekt | Väntat | Saknas | Täckning |" + (" Visualisering |" if args.output else "")
+      + "\n|---|---|---|---|---|---|---|" + ("---|" if args.output else ""))
+    for res in results:
+        link = f" [{res['html_name']}](html/{res['html_name']}) |" if args.output and res["html"] else (" |" if args.output else "")
+        if res["errors"]:
+            w(f"| {res['name']} | TRANSFORMATIONSFEL | | | | | |" + link)
+        else:
+            c = res["cnt"]
+            w(f"| {res['name']} | {len(res['items'])} | {c['visas']} | {c['indirekt']} | {c['väntat']} | "
+              f"{c['saknas']} | {res['pct']:.0f} % |" + link)
+    for res in results:
+        if res["errors"]:
+            w(f"\n## {res['name']}\n\nTransformationsfel:\n\n" + "\n".join(f"- {e}" for e in res["errors"]))
+        elif res["missing"]:
+            w(f"\n## {res['name']} – saknas i utdata ({res['cnt']['saknas']} st, {len(res['missing'])} unika sökvägar)\n")
+            w("| Sökväg | BT | Exempelvärde | Antal |\n|---|---|---|---|" if bt_map else
+              "| Sökväg | Exempelvärde | Antal |\n|---|---|---|")
+            for p, vals in res["missing"].items():
+                v = short(vals[0]).replace("|", "\\|")
+                w(f"| `{p}` | {bt_map.get(p, '')} | {v} | {len(vals)} |" if bt_map else f"| `{p}` | {v} | {len(vals)} |")
     w("\n## Business terms (ledtexter)\n")
-    w(f"Stylesheetsen anropar LabelName med {len([u for u in used if not u.startswith('(')])} olika BT-id. "
+    w(f"Stylesheetsen anropar LabelName med {n_used} olika BT-id. "
       "Ett id som saknas i Headlines-BT_<språk>.xml ger tom ledtext (ingen fallback). "
       "Tom TermName utan DisplayName räknas också som saknad; tom DisplayName är avsiktligt och räknas inte.\n")
-    dyn = [u for u in used if u.startswith("(")]
     if dyn:
         w("Dynamiska anrop som inte kan kontrolleras statiskt: " + ", ".join(f"`{d}`" for d in dyn) + "\n")
     w("| Språk | Saknas | Tom text |\n|---|---|---|")
@@ -412,33 +464,100 @@ def main():
         w(f"| {lg} | {len(r['missing'])} | {len(r['empty'])} |")
     for lg, r in bt.items():
         if r["missing"] or r["empty"]:
-            any_missing = True
             w(f"\n### {lg}\n")
-            if r["missing"]:
-                w("Saknas i Headlines-BT_" + lg + ".xml:\n")
-                for bid in r["missing"]:
-                    w(f"- `{bid}` (används i {', '.join(sorted(used[bid]))})")
-            if r["empty"]:
-                w("\nTom TermName och ingen DisplayName:\n")
-                for bid in r["empty"]:
-                    w(f"- `{bid}` (används i {', '.join(sorted(used[bid]))})")
-
+            for bid in r["missing"]:
+                w(f"- saknas: `{bid}` (används i {', '.join(sorted(used[bid]))})")
+            for bid in r["empty"]:
+                w(f"- tom text: `{bid}` (används i {', '.join(sorted(used[bid]))})")
     w("\n## Kodlistor per språk\n")
     w("Kodlistfiler som finns för något språk men saknas för ett annat. En saknad fil som stylesheetet läser "
       "med document() gör att transformationen avbryts för det språket.\n")
     w("| Språk | Saknade filer |\n|---|---|")
-    for lg, miss in check_codelists().items():
+    for lg, miss in codelists.items():
         w(f"| {lg} | {', '.join(miss) if miss else '–'} |")
-        if miss:
-            any_missing = True
-
     report = "\n".join(out) + "\n"
+
+    # ------------------------------------------------------------ html (index + visualisations)
+    if args.output:
+        html_dir = os.path.join(args.output, "html")
+        os.makedirs(html_dir, exist_ok=True)
+        for res in results:
+            if res["html"]:
+                with open(os.path.join(html_dir, res["html_name"]), "w", encoding="utf-8") as fh:
+                    fh.write(res["html"])
+        h = []
+        a = h.append
+        a(f"<!DOCTYPE html><html lang='sv'><head><meta charset='utf-8'><title>Test av exempelfiler ({esc(lang)})</title>"
+          f"<style>{HTML_CSS}</style></head><body>")
+        a(f"<h1>Test av exempelfiler mot Stylesheet_BIS-Combined.xsl</h1><p>Språk: <code>{esc(lang)}</code>. Körd {esc(run_time)}.</p>")
+        a("<p><b>visas</b> = värdet syns i utdata; <b>indirekt</b> = syns inte ordagrant men påverkar utdata; "
+          "<b>saknas</b> = syns inte och påverkar inte utdata; <b>väntat</b> = saknas men står i "
+          "<code>tests/expected_hidden.txt</code>. Täckning = (visas + indirekt) / (totalt − väntat).</p>")
+        a("<nav>" + "".join(f"<a href='#{esc(r['name'])}'>{esc(r['name'])}</a>" for r in results)
+          + "<a href='#bt'>Business terms</a><a href='#kodlistor'>Kodlistor</a></nav>")
+        a("<h2>Sammanfattning</h2><table><tr><th>Fil</th><th>Totalt</th><th>Visas</th><th>Indirekt</th>"
+          "<th>Väntat</th><th>Saknas</th><th>Täckning</th></tr>")
+        for res in results:
+            if res["errors"]:
+                a(f"<tr><td><a href='#{esc(res['name'])}'>{esc(res['name'])}</a></td><td colspan='6' class='err'>TRANSFORMATIONSFEL</td></tr>")
+            else:
+                c = res["cnt"]
+                cls = "ok" if c["saknas"] == 0 else "warn"
+                a(f"<tr><td><a href='#{esc(res['name'])}'>{esc(res['name'])}</a></td><td class='num'>{len(res['items'])}</td>"
+                  f"<td class='num'>{c['visas']}</td><td class='num'>{c['indirekt']}</td><td class='num'>{c['väntat']}</td>"
+                  f"<td class='num {cls}'>{c['saknas']}</td><td class='num'>{res['pct']:.0f} %</td></tr>")
+        a("</table>")
+        for res in results:
+            a(f"<h2 id='{esc(res['name'])}'>{esc(res['name'])}</h2>")
+            if res["errors"]:
+                a("<p class='err'>Transformationsfel:</p><ul>" + "".join(f"<li>{esc(e)}</li>" for e in res["errors"]) + "</ul>")
+            else:
+                c = res["cnt"]
+                a(f"<p>{len(res['items'])} element/attribut: visas {c['visas']}, indirekt {c['indirekt']}, "
+                  f"väntat {c['väntat']}, <span class='{'ok' if c['saknas'] == 0 else 'warn'}'>saknas {c['saknas']}</span>.</p>")
+                if res["missing"]:
+                    a(f"<details open><summary>Saknas i utdata ({len(res['missing'])} unika sökvägar)</summary><table><tr><th>Sökväg</th>"
+                      + ("<th>BT</th>" if bt_map else "") + "<th>Exempelvärde</th><th>Antal</th></tr>")
+                    for p, vals in res["missing"].items():
+                        a(f"<tr><td><code>{esc(p)}</code></td>" + (f"<td>{esc(bt_map.get(p, ''))}</td>" if bt_map else "")
+                          + f"<td>{esc(short(vals[0]))}</td><td class='num'>{len(vals)}</td></tr>")
+                    a("</table></details>")
+                exp = [i for i in res["items"] if i["status"] == "väntat"]
+                if exp:
+                    a(f"<details><summary>Väntat dolda ({len(exp)})</summary><table><tr><th>Sökväg</th><th>Skäl</th></tr>"
+                      + "".join(f"<tr><td><code>{esc(i['path'])}</code></td><td>{esc(i.get('reason', ''))}</td></tr>"
+                                for i in exp) + "</table></details>")
+            if res["html"]:
+                a(f"<h3>Visualisering</h3><p><a href='html/{esc(res['html_name'])}' target='_blank'>Öppna i eget fönster</a></p>"
+                  f"<iframe src='html/{esc(res['html_name'])}' title='{esc(res['name'])}' loading='lazy'></iframe>")
+        a(f"<h2 id='bt'>Business terms (ledtexter)</h2><p>Stylesheetsen anropar LabelName med {n_used} olika BT-id. "
+          "Ett id som saknas i Headlines-BT_&lt;språk&gt;.xml ger tom ledtext.</p>"
+          "<table><tr><th>Språk</th><th>Saknas</th><th>Tom text</th></tr>")
+        for lg, r in bt.items():
+            a(f"<tr><td>{esc(lg)}</td><td class='num'>{len(r['missing'])}</td><td class='num'>{len(r['empty'])}</td></tr>")
+        a("</table>")
+        for lg, r in bt.items():
+            if r["missing"] or r["empty"]:
+                a(f"<h3>{esc(lg)}</h3><ul>"
+                  + "".join(f"<li>saknas: <code>{esc(b)}</code> ({esc(', '.join(sorted(used[b])))})</li>" for b in r["missing"])
+                  + "".join(f"<li>tom text: <code>{esc(b)}</code> ({esc(', '.join(sorted(used[b])))})</li>" for b in r["empty"])
+                  + "</ul>")
+        a("<h2 id='kodlistor'>Kodlistor per språk</h2><table><tr><th>Språk</th><th>Saknade filer</th></tr>"
+          + "".join(f"<tr><td>{esc(lg)}</td><td>{esc(', '.join(m)) if m else '–'}</td></tr>" for lg, m in codelists.items())
+          + "</table></body></html>")
+        with open(os.path.join(args.output, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(h))
+        with open(os.path.join(args.output, "rapport.md"), "w", encoding="utf-8") as fh:
+            fh.write(report)
+        print(f"Resultat skrivet till {os.path.join(args.output, 'index.html')}", file=sys.stderr)
+
     if args.report:
         with open(args.report, "w", encoding="utf-8") as fh:
             fh.write(report)
         print(f"Rapport skriven till {args.report}", file=sys.stderr)
-    else:
-        sys.stdout.reconfigure(encoding="utf-8") if hasattr(sys.stdout, "reconfigure") else None
+    if not args.report and not args.output:
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8")
         print(report)
     sys.exit(1 if failed or (args.strict and any_missing) else 0)
 

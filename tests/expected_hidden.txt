@@ -7,3 +7,4 @@
 */cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:ID # Fast värde VAT
 */cac:DocumentReference/cbc:DocumentTypeCode    # Fast värde 130 (objektidentifierare)
 /DespatchAdvice/cac:DespatchLine/cac:Shipment/cbc:ID # Fast värde NA enligt Peppol
+*/cac:AllowanceCharge/cbc:ChargeIndicator     # false är standardfallet: visas som ledtexten Rabatt (true ger Avgift)

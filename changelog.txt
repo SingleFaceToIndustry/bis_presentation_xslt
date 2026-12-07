@@ -3,6 +3,24 @@
 	The stylesheet failed to transform any document when the language was set to 'pl' because these files were missing.
 -Restored VAT identifier labels for seller, buyer, payee and tax representative (BT-31, BT-48, BT-63).
 	Previously the VAT identifiers were shown without a label and the seller VAT number got the BT-32 tax registration label.
+-Added display of elements that were not shown, with lead texts according to the Peppol business terms:
+	Order: catalogue reference, project reference, delivery location name, requested delivery period start/end time,
+	requested despatch date and time, shipment (identifier, shipping priority, shipping marks), buyer and invoicee
+	registration address, line delivery location identifier, line requested delivery time, manufacturers item identifier,
+	quotation line reference and originator party identifier scheme.
+	Order Response: document currency, promised delivery period start/end time (header and line), line item note,
+	unit of measure for maximum backorder quantity and substituted line item identifier.
+	Despatch Advice: delivery contact (name, telephone, e-mail), postal address of the delivery party in shipment,
+	originator customer party with postal address, scheme of the despatch address identifier and item property code list.
+	Catalogue: source catalogue reference, trading terms information, certificate issuer and item property code list version.
+	All documents: unit of measure for the item price base quantity (BT-150), item property code list identifier.
+-Fixed address line 3 not shown for receiver and provider party in Catalogue and for despatch supplier and delivery
+	customer party in Despatch Advice (cbc:AddressLine instead of cac:AddressLine).
+-Fixed Catalogue showing the seller contact as the buyer (contractor) contact, and the seller contact heading.
+-Catalogue and Despatch Advice no longer print the base64 content of embedded attachments, only mime code and file name
+	(same as Invoice and Order).
+-Removed duplicated output of the item property identifier in Order and Order Response lines.
+-Added new lead texts in Swedish, English and Polish for the new elements.
 -Invoice and credit note lines now show the decoded unit of measure first, with the code in parentheses.
 -The delivery party name is shown in order even when no delivery location is given.
 -Swedish translations of charge reason codes FC and AEM.

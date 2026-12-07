@@ -462,6 +462,15 @@ padding-top:1vw;
                       <xsl:apply-templates select="cac:Delivery/cac:RequestedDeliveryPeriod/cbc:StartDate"/>
                     </p>
                   </xsl:if>
+                  <xsl:if test="cac:Delivery/cac:RequestedDeliveryPeriod/cbc:StartTime">
+                    <p>
+                      <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p042'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+                      <xsl:apply-templates select="cac:Delivery/cac:RequestedDeliveryPeriod/cbc:StartTime"/>
+                    </p>
+                  </xsl:if>
                   <xsl:if test="cac:Delivery/cac:RequestedDeliveryPeriod/cbc:EndDate">
                     <p>
                       <b>
@@ -471,6 +480,15 @@ padding-top:1vw;
                         </xsl:call-template>
                       </b>
                       <xsl:apply-templates select="cac:Delivery/cac:RequestedDeliveryPeriod/cbc:EndDate"/>
+                    </p>
+                  </xsl:if>
+                  <xsl:if test="cac:Delivery/cac:RequestedDeliveryPeriod/cbc:EndTime">
+                    <p>
+                      <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p043'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+                      <xsl:apply-templates select="cac:Delivery/cac:RequestedDeliveryPeriod/cbc:EndTime"/>
                     </p>
                   </xsl:if>
                 </p>
@@ -554,6 +572,22 @@ padding-top:1vw;
                     </xsl:call-template>
                   </b>
                   <xsl:value-of select="cac:Contract/cbc:ID"/>
+                </xsl:if>
+                <xsl:if test="cac:CatalogueReference">
+                  <br/>
+                  <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p45'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+                  <xsl:value-of select="cac:CatalogueReference/cbc:ID"/>
+                </xsl:if>
+                <xsl:if test="cac:ProjectReference">
+                  <br/>
+                  <b><xsl:call-template name="LabelName">
+<xsl:with-param name="BT-ID" select="'tir01-p044'"/>
+<xsl:with-param name="Colon-Suffix" select="'true'"/>
+</xsl:call-template></b>
+                  <xsl:value-of select="cac:ProjectReference/cbc:ID"/>
                 </xsl:if>                
                 
               </p>
