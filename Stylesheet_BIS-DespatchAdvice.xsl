@@ -671,7 +671,7 @@ padding-top:1vw;
                     <br/>
                   </xsl:if>
                   <br/>
-                  <br/>This Despatch visualization is generated from SFTI BIS Despatch Advice 3 XSL Stylesheet Version 1.1<br/>
+                  <br/>This Despatch visualization is generated from SFTI BIS Despatch Advice 3 XSL Stylesheet Version 1.2<br/>
                 </small>
               </p>
             </div>

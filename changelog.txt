@@ -1,5 +1,21 @@
-﻿Change-log Stylesheet varsion 1.1.3
--
+﻿Change-log Stylesheet version 1.2
+-Added Polish code lists UNCL1153_pl.xml, UNCL1229_T76_pl.xml and UNCL4343_T76_pl.xml (copies of the English lists until translated).
+	The stylesheet failed to transform any document when the language was set to 'pl' because these files were missing.
+-Restored VAT identifier labels for seller, buyer, payee and tax representative (BT-31, BT-48, BT-63).
+	Previously the VAT identifiers were shown without a label and the seller VAT number got the BT-32 tax registration label.
+-Invoice and credit note lines now show the decoded unit of measure first, with the code in parentheses.
+-The delivery party name is shown in order even when no delivery location is given.
+-Swedish translations of charge reason codes FC and AEM.
+-Fixed error where code lists were not loaded properly (added missing Swedish and Polish code list files).
+-Updated code lists (VATEX, UBLClassificationCode, UBLInvoiceBaseType) and business term texts for Swedish, English and Polish.
+-Removed a stray character "f" in the invoice footer.
+-Removed backup copies of the Headlines-BT files.
+-Version number in the visualization footer updated to 1.2.
+-Added example files in the folder examples/ (Order, Order Response, Despatch Advice, Catalogue, Invoice and Credit Note),
+	together covering all elements and attributes in the Peppol syntax for the November 2026 release. Not included in the release zip.
+-Added the test tests/check_examples.py that runs the example files through Stylesheet_BIS-Combined.xsl and reports
+	which elements/attributes are not shown, business terms missing in Headlines-BT files and missing code list files per language.
+-Added GitHub workflow test-examples.yml that runs the test for se, en and pl on every push and pull request.
 
 Change-log Stylesheet version 1.1.2
 -Added support for Dispatch Message

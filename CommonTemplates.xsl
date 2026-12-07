@@ -8,7 +8,7 @@
 		publisher= "SFTI tekniska kansli"
 		Creator= SFTI/SL
 		conformsTo= UBL-Invoice-2.1.xsd
-		description= "Common templates for displaying PEPPOL BIS 3, version 1.1"
+		description= "Common templates for displaying PEPPOL BIS 3, version 1.2"
 		
 		Derived from work by OIOUBL, Denmark. For more information, see www.sfti.se or email tekniskt.kansli@skl.se
 		

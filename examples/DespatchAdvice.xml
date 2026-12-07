@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Exempelfil för Stylesheet_BIS-DespatchAdvice.xsl
+	Peppol BIS Despatch Advice 3 (T16)
+	Leveransavisering för order PO-2026-0842 (se Order.xml och OrderResponse.xml).
+	Leveransen består av två pallar (SSCC-märkta). Rad 3 avser ersättningsartikeln från ordersvaret.
+	Alla organisationer, personer och nummer är påhittade.
+-->
+<DespatchAdvice xmlns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2"
+	xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+	xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+	<cbc:CustomizationID>urn:fdc:peppol.eu:poacc:trns:despatch_advice:3</cbc:CustomizationID>
+	<cbc:ProfileID>urn:fdc:peppol.eu:poacc:bis:despatch_advice:3</cbc:ProfileID>
+	<cbc:ID>FS-552019</cbc:ID>
+	<cbc:IssueDate>2026-11-25</cbc:IssueDate>
+	<cbc:IssueTime>16:05:00</cbc:IssueTime>
+	<cbc:Note>Två pallar. Gipsskivorna är plastade och står på separat pall.</cbc:Note>
+	<cac:OrderReference>
+		<cbc:ID>PO-2026-0842</cbc:ID>
+	</cac:OrderReference>
+	<cac:AdditionalDocumentReference>
+		<cbc:ID>FRAKTSEDEL-88412</cbc:ID>
+		<cbc:DocumentType>Fraktsedel</cbc:DocumentType>
+		<cac:Attachment>
+			<cac:ExternalReference>
+				<cbc:URI>https://spara.snabbfrakt-norr.example.se/88412</cbc:URI>
+			</cac:ExternalReference>
+		</cac:Attachment>
+	</cac:AdditionalDocumentReference>
+	<cac:AdditionalDocumentReference>
+		<cbc:ID>VAGSEDEL-88412</cbc:ID>
+		<cbc:DocumentType>Vägningsbesked</cbc:DocumentType>
+		<cac:Attachment>
+			<cbc:EmbeddedDocumentBinaryObject mimeCode="application/pdf" filename="Vagningsbesked_88412.pdf">JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBvYmo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNTk1IDg0Ml0vQ29udGVudHMgNCAwIFIvUmVzb3VyY2VzPDwvRm9udDw8L0YxIDUgMCBSPj4+Pj4+ZW5kb2JqCjQgMCBvYmo8PC9MZW5ndGggNDQ+PnN0cmVhbQpCVCAvRjEgMTggVGYgNzIgNzcwIFRkIChFeGVtcGVsYmlsYWdhKSBUaiBFVAplbmRzdHJlYW0gZW5kb2JqCjUgMCBvYmo8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2E+PmVuZG9iagp0cmFpbGVyPDwvUm9vdCAxIDAgUj4+CiUlRU9GCg==</cbc:EmbeddedDocumentBinaryObject>
+		</cac:Attachment>
+	</cac:AdditionalDocumentReference>
+	<cac:DespatchSupplierParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0007">5561234567</cbc:EndpointID>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="0088">7359990000105</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PostalAddress>
+				<cbc:StreetName>Verkstadsgatan 12</cbc:StreetName>
+				<cbc:AdditionalStreetName>Lager C</cbc:AdditionalStreetName>
+				<cbc:CityName>Västerås</cbc:CityName>
+				<cbc:PostalZone>721 30</cbc:PostalZone>
+				<cbc:CountrySubentity>Västmanland</cbc:CountrySubentity>
+				<cac:AddressLine>
+					<cbc:Line>Port 4</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Bygghandel Mälardalen AB</cbc:RegistrationName>
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Name>Lagret Västerås</cbc:Name>
+				<cbc:Telephone>+46 21 400 10 50</cbc:Telephone>
+				<cbc:ElectronicMail>lager@bygghandel-malardalen.example.se</cbc:ElectronicMail>
+			</cac:Contact>
+		</cac:Party>
+	</cac:DespatchSupplierParty>
+	<cac:DeliveryCustomerParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0007">5569876542</cbc:EndpointID>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="0088">7359990000303</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PostalAddress>
+				<cbc:StreetName>Linvägen 3</cbc:StreetName>
+				<cbc:AdditionalStreetName>Grind 2</cbc:AdditionalStreetName>
+				<cbc:CityName>Sundsvall</cbc:CityName>
+				<cbc:PostalZone>856 50</cbc:PostalZone>
+				<cbc:CountrySubentity>Västernorrland</cbc:CountrySubentity>
+				<cac:AddressLine>
+					<cbc:Line>Lossningsplats vid bodetablering</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Byggbolaget Norrland AB</cbc:RegistrationName>
+			</cac:PartyLegalEntity>
+		</cac:Party>
+		<cac:DeliveryContact>
+			<cbc:Name>Mats Berg</cbc:Name>
+			<cbc:Telephone>+46 70 555 12 34</cbc:Telephone>
+			<cbc:ElectronicMail>mats.berg@byggbolaget-norrland.example.se</cbc:ElectronicMail>
+		</cac:DeliveryContact>
+	</cac:DeliveryCustomerParty>
+	<cac:BuyerCustomerParty>
+		<cac:Party>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="0088">7359990000204</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name>Byggbolaget Norrland AB</cbc:Name>
+			</cac:PartyName>
+			<cac:PostalAddress>
+				<cbc:StreetName>Storgatan 5</cbc:StreetName>
+				<cbc:AdditionalStreetName>Box 123</cbc:AdditionalStreetName>
+				<cbc:CityName>Sundsvall</cbc:CityName>
+				<cbc:PostalZone>852 30</cbc:PostalZone>
+				<cbc:CountrySubentity>Västernorrland</cbc:CountrySubentity>
+				<cac:AddressLine>
+					<cbc:Line>Inköpsavdelningen</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+		</cac:Party>
+	</cac:BuyerCustomerParty>
+	<cac:SellerSupplierParty>
+		<cac:Party>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="0088">7359990000105</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name>Bygghandel Mälardalen AB</cbc:Name>
+			</cac:PartyName>
+			<cac:PostalAddress>
+				<cbc:StreetName>Verkstadsgatan 12</cbc:StreetName>
+				<cbc:AdditionalStreetName>Kontorshuset</cbc:AdditionalStreetName>
+				<cbc:CityName>Västerås</cbc:CityName>
+				<cbc:PostalZone>721 30</cbc:PostalZone>
+				<cbc:CountrySubentity>Västmanland</cbc:CountrySubentity>
+				<cac:AddressLine>
+					<cbc:Line>Orderavdelningen</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+		</cac:Party>
+	</cac:SellerSupplierParty>
+	<cac:OriginatorCustomerParty>
+		<cac:Party>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="0088">7359990000303</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name>Arbetsplats Kv. Linden</cbc:Name>
+			</cac:PartyName>
+			<cac:PostalAddress>
+				<cbc:StreetName>Linvägen 3</cbc:StreetName>
+				<cbc:AdditionalStreetName>Platskontoret</cbc:AdditionalStreetName>
+				<cbc:CityName>Sundsvall</cbc:CityName>
+				<cbc:PostalZone>856 50</cbc:PostalZone>
+				<cbc:CountrySubentity>Västernorrland</cbc:CountrySubentity>
+				<cac:AddressLine>
+					<cbc:Line>Bod 1</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+		</cac:Party>
+	</cac:OriginatorCustomerParty>
+	<cac:Shipment>
+		<cbc:ID>SHP-2026-55201</cbc:ID>
+		<cbc:Information>Leverans med kranbil, lossning på arbetsplatsen</cbc:Information>
+		<cbc:GrossWeightMeasure unitCode="KGM">2140</cbc:GrossWeightMeasure>
+		<cbc:GrossVolumeMeasure unitCode="MTQ">4.8</cbc:GrossVolumeMeasure>
+		<cbc:TotalTransportHandlingUnitQuantity>2</cbc:TotalTransportHandlingUnitQuantity>
+		<cac:Consignment>
+			<cbc:ID>88412</cbc:ID>
+			<cbc:Information>Kranbil med förare, lossning ingår</cbc:Information>
+			<cac:CarrierParty>
+				<cac:PartyIdentification>
+					<cbc:ID schemeID="0007">5593001125</cbc:ID>
+				</cac:PartyIdentification>
+				<cac:PartyName>
+					<cbc:Name>Snabbfrakt Norr AB</cbc:Name>
+				</cac:PartyName>
+				<cac:Person>
+					<cac:IdentityDocumentReference>
+						<cbc:ID>FORARE-0457</cbc:ID>
+						<cbc:DocumentType>Förar-ID hos transportören</cbc:DocumentType>
+					</cac:IdentityDocumentReference>
+				</cac:Person>
+			</cac:CarrierParty>
+		</cac:Consignment>
+		<cac:ShipmentStage>
+			<cbc:TransportModeCode>3</cbc:TransportModeCode>
+		</cac:ShipmentStage>
+		<cac:Delivery>
+			<cbc:TrackingID>SFN88412SE</cbc:TrackingID>
+			<cac:EstimatedDeliveryPeriod>
+				<cbc:StartDate>2026-11-26</cbc:StartDate>
+				<cbc:StartTime>07:00:00</cbc:StartTime>
+				<cbc:EndDate>2026-11-26</cbc:EndDate>
+				<cbc:EndTime>10:00:00</cbc:EndTime>
+			</cac:EstimatedDeliveryPeriod>
+			<cac:DeliveryParty>
+				<cac:PartyIdentification>
+					<cbc:ID schemeID="0088">7359990000303</cbc:ID>
+				</cac:PartyIdentification>
+				<cac:PartyName>
+					<cbc:Name>Byggbolaget Norrland, arbetsplats Kv. Linden</cbc:Name>
+				</cac:PartyName>
+				<cac:PostalAddress>
+					<cbc:StreetName>Linvägen 3</cbc:StreetName>
+					<cbc:AdditionalStreetName>Grind 2</cbc:AdditionalStreetName>
+					<cbc:CityName>Sundsvall</cbc:CityName>
+					<cbc:PostalZone>856 50</cbc:PostalZone>
+					<cbc:CountrySubentity>Västernorrland</cbc:CountrySubentity>
+					<cac:AddressLine>
+						<cbc:Line>Lossningsplats vid bodetablering</cbc:Line>
+					</cac:AddressLine>
+					<cac:Country>
+						<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+					</cac:Country>
+				</cac:PostalAddress>
+				<cac:Contact>
+					<cbc:Name>Mats Berg</cbc:Name>
+					<cbc:Telephone>+46 70 555 12 34</cbc:Telephone>
+					<cbc:ElectronicMail>mats.berg@byggbolaget-norrland.example.se</cbc:ElectronicMail>
+				</cac:Contact>
+			</cac:DeliveryParty>
+			<cac:Despatch>
+				<cbc:ActualDespatchDate>2026-11-25</cbc:ActualDespatchDate>
+				<cbc:ActualDespatchTime>16:00:00</cbc:ActualDespatchTime>
+				<cac:DespatchAddress>
+					<cbc:ID schemeID="0088">7359990000600</cbc:ID>
+					<cbc:StreetName>Verkstadsgatan 12</cbc:StreetName>
+					<cbc:AdditionalStreetName>Lager C</cbc:AdditionalStreetName>
+					<cbc:CityName>Västerås</cbc:CityName>
+					<cbc:PostalZone>721 30</cbc:PostalZone>
+					<cbc:CountrySubentity>Västmanland</cbc:CountrySubentity>
+					<cac:AddressLine>
+						<cbc:Line>Port 4</cbc:Line>
+					</cac:AddressLine>
+					<cac:Country>
+						<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+					</cac:Country>
+				</cac:DespatchAddress>
+			</cac:Despatch>
+		</cac:Delivery>
+	</cac:Shipment>
+	<cac:DespatchLine>
+		<cbc:ID>1</cbc:ID>
+		<cbc:DeliveredQuantity unitCode="H87">120</cbc:DeliveredQuantity>
+		<cac:OrderLineReference>
+			<cbc:LineID>1</cbc:LineID>
+			<cbc:SalesOrderLineID>10</cbc:SalesOrderLineID>
+			<cac:OrderReference>
+				<cbc:ID>PO-2026-0842</cbc:ID>
+			</cac:OrderReference>
+		</cac:OrderLineReference>
+		<cac:Item>
+			<cbc:Name>Gipsskiva GN13 1200x2500</cbc:Name>
+			<cac:BuyersItemIdentification>
+				<cbc:ID>B-GIPS-13</cbc:ID>
+			</cac:BuyersItemIdentification>
+			<cac:SellersItemIdentification>
+				<cbc:ID>10045</cbc:ID>
+				<cbc:ExtendedID>B</cbc:ExtendedID>
+			</cac:SellersItemIdentification>
+			<cac:StandardItemIdentification>
+				<cbc:ID schemeID="0160">7350000123456</cbc:ID>
+				<cbc:ExtendedID>2641</cbc:ExtendedID>
+			</cac:StandardItemIdentification>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="STI" listVersionID="26.0801" name="Gipsskivor">30161509</cbc:ItemClassificationCode>
+			</cac:CommodityClassification>
+			<cac:AdditionalItemProperty>
+				<cbc:ID schemeDataURI="https://epd.example.se/epd/S-P-12345" schemeID="ISO22057" schemeVersionID="2022">3f1c2b9e-7a44-4c3b-9d1e-5b6a8c0f2e11</cbc:ID>
+				<cbc:Name>Klimatpåverkan A1-A3</cbc:Name>
+				<cbc:NameCode listID="IPNC">GWP-GHG_A1-3_vA1</cbc:NameCode>
+				<cbc:Value>2.31</cbc:Value>
+				<cbc:ValueQuantity unitCode="KGM">2.31</cbc:ValueQuantity>
+				<cbc:ValueQualifier>Miljödata</cbc:ValueQualifier>
+			</cac:AdditionalItemProperty>
+			<cac:ItemInstance>
+				<cbc:ManufactureDate>2026-10-14</cbc:ManufactureDate>
+				<cac:LotIdentification>
+					<cbc:LotNumberID>GN13-2641</cbc:LotNumberID>
+				</cac:LotIdentification>
+			</cac:ItemInstance>
+		</cac:Item>
+		<cac:Shipment>
+			<cbc:ID>NA</cbc:ID>
+			<cac:TransportHandlingUnit>
+				<cbc:ID schemeID="SSCC">073599900012345676</cbc:ID>
+				<cbc:TransportHandlingUnitTypeCode>PX</cbc:TransportHandlingUnitTypeCode>
+				<cbc:HazardousRiskIndicator>false</cbc:HazardousRiskIndicator>
+				<cbc:ShippingMarks>Pall 1 av 2 - Gipsskivor</cbc:ShippingMarks>
+				<cac:MeasurementDimension>
+					<cbc:AttributeID>AAB</cbc:AttributeID>
+					<cbc:Measure unitCode="KGM">1290</cbc:Measure>
+				</cac:MeasurementDimension>
+				<cac:MeasurementDimension>
+					<cbc:AttributeID>AAW</cbc:AttributeID>
+					<cbc:Measure unitCode="MTQ">2.6</cbc:Measure>
+				</cac:MeasurementDimension>
+				<cac:Package>
+					<cbc:ID>1</cbc:ID>
+					<cbc:PackagingTypeCode>BE</cbc:PackagingTypeCode>
+				</cac:Package>
+			</cac:TransportHandlingUnit>
+		</cac:Shipment>
+	</cac:DespatchLine>
+	<cac:DespatchLine>
+		<cbc:ID>2</cbc:ID>
+		<cbc:Note>Virket levereras i buntar om 50 meter.</cbc:Note>
+		<cbc:DeliveredQuantity unitCode="MTR">250</cbc:DeliveredQuantity>
+		<cac:OrderLineReference>
+			<cbc:LineID>2</cbc:LineID>
+			<cac:OrderReference>
+				<cbc:ID>PO-2026-0842</cbc:ID>
+			</cac:OrderReference>
+		</cac:OrderLineReference>
+		<cac:Item>
+			<cbc:Name>Regel 45x95 C24</cbc:Name>
+			<cac:BuyersItemIdentification>
+				<cbc:ID>B-REGEL-4595</cbc:ID>
+			</cac:BuyersItemIdentification>
+			<cac:SellersItemIdentification>
+				<cbc:ID>20310</cbc:ID>
+			</cac:SellersItemIdentification>
+			<cac:StandardItemIdentification>
+				<cbc:ID schemeID="0160">7350000123463</cbc:ID>
+			</cac:StandardItemIdentification>
+			<cac:AdditionalItemProperty>
+				<cbc:Name>Hållfasthetsklass</cbc:Name>
+				<cbc:Value>C24</cbc:Value>
+			</cac:AdditionalItemProperty>
+		</cac:Item>
+		<cac:Shipment>
+			<cbc:ID>NA</cbc:ID>
+			<cac:TransportHandlingUnit>
+				<cbc:ID schemeID="SSCC">073599900012345683</cbc:ID>
+				<cbc:TransportHandlingUnitTypeCode>PX</cbc:TransportHandlingUnitTypeCode>
+				<cbc:ShippingMarks>Pall 2 av 2 - Virke och skruv</cbc:ShippingMarks>
+			</cac:TransportHandlingUnit>
+		</cac:Shipment>
+	</cac:DespatchLine>
+	<cac:DespatchLine>
+		<cbc:ID>3</cbc:ID>
+		<cbc:Note>Ersättningsartikel enligt ordersvar OR-118734-1.</cbc:Note>
+		<cbc:DeliveredQuantity unitCode="XPK">6</cbc:DeliveredQuantity>
+		<cac:OrderLineReference>
+			<cbc:LineID>3</cbc:LineID>
+			<cac:OrderReference>
+				<cbc:ID>PO-2026-0842</cbc:ID>
+			</cac:OrderReference>
+		</cac:OrderLineReference>
+		<cac:Item>
+			<cbc:Name>Gipsskruv 3,9x25 1000-pack (ersättning)</cbc:Name>
+			<cac:SellersItemIdentification>
+				<cbc:ID>30880</cbc:ID>
+			</cac:SellersItemIdentification>
+			<cac:StandardItemIdentification>
+				<cbc:ID schemeID="0160">7350000123487</cbc:ID>
+			</cac:StandardItemIdentification>
+		</cac:Item>
+		<cac:Shipment>
+			<cbc:ID>NA</cbc:ID>
+			<cac:TransportHandlingUnit>
+				<cbc:ID schemeID="SSCC">073599900012345683</cbc:ID>
+				<cbc:TransportHandlingUnitTypeCode>PX</cbc:TransportHandlingUnitTypeCode>
+			</cac:TransportHandlingUnit>
+		</cac:Shipment>
+	</cac:DespatchLine>
+	<cac:DespatchLine>
+		<cbc:ID>4</cbc:ID>
+		<cbc:Note>Delleverans, resterande 4 st levereras vecka 49.</cbc:Note>
+		<cbc:DeliveredQuantity unitCode="H87">8</cbc:DeliveredQuantity>
+		<cbc:OutstandingQuantity unitCode="H87">4</cbc:OutstandingQuantity>
+		<cbc:OutstandingReason>Restnoterad hos tillverkaren</cbc:OutstandingReason>
+		<cac:OrderLineReference>
+			<cbc:LineID>4</cbc:LineID>
+			<cac:OrderReference>
+				<cbc:ID>PO-2026-0842</cbc:ID>
+			</cac:OrderReference>
+		</cac:OrderLineReference>
+		<cac:DocumentReference>
+			<cbc:ID>SDB-50210-SV</cbc:ID>
+			<cbc:DocumentType>Säkerhetsdatablad</cbc:DocumentType>
+		</cac:DocumentReference>
+		<cac:Item>
+			<cbc:Name>Fogskum 750 ml</cbc:Name>
+			<cac:SellersItemIdentification>
+				<cbc:ID>50210</cbc:ID>
+			</cac:SellersItemIdentification>
+			<cac:StandardItemIdentification>
+				<cbc:ID schemeID="0160">7350000123500</cbc:ID>
+			</cac:StandardItemIdentification>
+			<cac:HazardousItem>
+				<cbc:UNDGCode>ADR</cbc:UNDGCode>
+				<cbc:HazardClassID>2.1</cbc:HazardClassID>
+			</cac:HazardousItem>
+			<cac:ItemInstance>
+				<cbc:ProductTraceID schemeID="UDI">(01)07350000123500(17)281125(10)FS2647(21)000318</cbc:ProductTraceID>
+				<cbc:ManufactureDate>2026-11-02</cbc:ManufactureDate>
+				<cbc:BestBeforeDate>2028-11-25</cbc:BestBeforeDate>
+				<cbc:SerialID>000318</cbc:SerialID>
+				<cac:AdditionalItemProperty>
+					<cbc:Name>Förvaringstemperatur</cbc:Name>
+					<cbc:Value>+5 till +25 °C</cbc:Value>
+				</cac:AdditionalItemProperty>
+				<cac:LotIdentification>
+					<cbc:LotNumberID>FS2647</cbc:LotNumberID>
+					<cbc:ExpiryDate>2028-11-25</cbc:ExpiryDate>
+				</cac:LotIdentification>
+			</cac:ItemInstance>
+		</cac:Item>
+		<cac:Shipment>
+			<cbc:ID>NA</cbc:ID>
+			<cac:TransportHandlingUnit>
+				<cbc:ID schemeID="SSCC">073599900012345683</cbc:ID>
+				<cbc:TransportHandlingUnitTypeCode>PX</cbc:TransportHandlingUnitTypeCode>
+				<cbc:HazardousRiskIndicator>true</cbc:HazardousRiskIndicator>
+				<cbc:ShippingMarks>Pall 2 av 2 - innehåller farligt gods i begränsad mängd</cbc:ShippingMarks>
+				<cac:MeasurementDimension>
+					<cbc:AttributeID>AAB</cbc:AttributeID>
+					<cbc:Measure unitCode="KGM">850</cbc:Measure>
+				</cac:MeasurementDimension>
+				<cac:Package>
+					<cbc:ID>2</cbc:ID>
+					<cbc:PackagingTypeCode>CT</cbc:PackagingTypeCode>
+				</cac:Package>
+			</cac:TransportHandlingUnit>
+		</cac:Shipment>
+	</cac:DespatchLine>
+</DespatchAdvice>

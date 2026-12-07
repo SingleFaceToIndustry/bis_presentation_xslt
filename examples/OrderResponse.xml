@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Exempelfil för Stylesheet_BIS-OrderResponse.xsl
+	Peppol BIS Ordering 3 - Order Response (T76)
+	Svar på order PO-2026-0842 (se Order.xml). Ordern accepteras med ändring:
+	rad 1 och 2 accepteras, på rad 3 ersätts artikeln med en likvärdig artikel.
+	Alla organisationer, personer och nummer är påhittade.
+-->
+<OrderResponse xmlns="urn:oasis:names:specification:ubl:schema:xsd:OrderResponse-2"
+	xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+	xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+	<cbc:CustomizationID>urn:fdc:peppol.eu:poacc:trns:order_response:3</cbc:CustomizationID>
+	<cbc:ProfileID>urn:fdc:peppol.eu:poacc:bis:ordering:3</cbc:ProfileID>
+	<cbc:ID>OR-118734-1</cbc:ID>
+	<cbc:SalesOrderID>SO-118734</cbc:SalesOrderID>
+	<cbc:IssueDate>2026-11-23</cbc:IssueDate>
+	<cbc:IssueTime>10:42:00</cbc:IssueTime>
+	<cbc:OrderResponseCode>CA</cbc:OrderResponseCode>
+	<cbc:Note>Ordern accepteras med ändring på rad 3. Leverans sker torsdag 26 november mellan 07.00 och 10.00.</cbc:Note>
+	<cbc:DocumentCurrencyCode>SEK</cbc:DocumentCurrencyCode>
+	<cbc:CustomerReference>4711-LINDEN</cbc:CustomerReference>
+	<cac:OrderReference>
+		<cbc:ID>PO-2026-0842</cbc:ID>
+	</cac:OrderReference>
+	<cac:SellerSupplierParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0007">5561234567</cbc:EndpointID>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="0088">7359990000105</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Bygghandel Mälardalen AB</cbc:RegistrationName>
+			</cac:PartyLegalEntity>
+		</cac:Party>
+	</cac:SellerSupplierParty>
+	<cac:BuyerCustomerParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0007">5569876542</cbc:EndpointID>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="0088">7359990000204</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Byggbolaget Norrland AB</cbc:RegistrationName>
+			</cac:PartyLegalEntity>
+		</cac:Party>
+	</cac:BuyerCustomerParty>
+	<cac:Delivery>
+		<cac:PromisedDeliveryPeriod>
+			<cbc:StartDate>2026-11-26</cbc:StartDate>
+			<cbc:StartTime>07:00:00</cbc:StartTime>
+			<cbc:EndDate>2026-11-26</cbc:EndDate>
+			<cbc:EndTime>10:00:00</cbc:EndTime>
+		</cac:PromisedDeliveryPeriod>
+	</cac:Delivery>
+	<cac:OrderLine>
+		<cac:LineItem>
+			<cbc:ID>1</cbc:ID>
+			<cbc:LineStatusCode>5</cbc:LineStatusCode>
+			<cac:Item>
+				<cbc:Name>Gipsskiva GN13 1200x2500</cbc:Name>
+				<cac:BuyersItemIdentification>
+					<cbc:ID>B-GIPS-13</cbc:ID>
+				</cac:BuyersItemIdentification>
+				<cac:SellersItemIdentification>
+					<cbc:ID>10045</cbc:ID>
+				</cac:SellersItemIdentification>
+			</cac:Item>
+		</cac:LineItem>
+		<cac:OrderLineReference>
+			<cbc:LineID>1</cbc:LineID>
+		</cac:OrderLineReference>
+	</cac:OrderLine>
+	<cac:OrderLine>
+		<cac:LineItem>
+			<cbc:ID>2</cbc:ID>
+			<cbc:LineStatusCode>5</cbc:LineStatusCode>
+			<cac:Item>
+				<cbc:Name>Regel 45x95 C24</cbc:Name>
+				<cac:SellersItemIdentification>
+					<cbc:ID>20310</cbc:ID>
+				</cac:SellersItemIdentification>
+			</cac:Item>
+		</cac:LineItem>
+		<cac:OrderLineReference>
+			<cbc:LineID>2</cbc:LineID>
+		</cac:OrderLineReference>
+	</cac:OrderLine>
+	<cac:OrderLine>
+		<cac:LineItem>
+			<cbc:ID>3</cbc:ID>
+			<cbc:Note>Beställd artikel är restnoterad hos leverantören. Ersätts med likvärdig skruv till samma pris.</cbc:Note>
+			<cbc:LineStatusCode>3</cbc:LineStatusCode>
+			<cbc:Quantity unitCode="XPK">6</cbc:Quantity>
+			<cbc:MaximumBackorderQuantity unitCode="XPK">2</cbc:MaximumBackorderQuantity>
+			<cac:Delivery>
+				<cac:PromisedDeliveryPeriod>
+					<cbc:StartDate>2026-11-26</cbc:StartDate>
+					<cbc:StartTime>07:00:00</cbc:StartTime>
+					<cbc:EndDate>2026-11-26</cbc:EndDate>
+					<cbc:EndTime>10:00:00</cbc:EndTime>
+				</cac:PromisedDeliveryPeriod>
+			</cac:Delivery>
+			<cac:Price>
+				<cbc:PriceAmount currencyID="SEK">245.00</cbc:PriceAmount>
+				<cbc:BaseQuantity unitCode="XPK">1</cbc:BaseQuantity>
+			</cac:Price>
+			<cac:Item>
+				<cbc:Name>Gipsskruv 3,9x25 1000-pack</cbc:Name>
+				<cac:SellersItemIdentification>
+					<cbc:ID>30877</cbc:ID>
+				</cac:SellersItemIdentification>
+				<cac:StandardItemIdentification>
+					<cbc:ID schemeID="0160">7350000123470</cbc:ID>
+				</cac:StandardItemIdentification>
+			</cac:Item>
+		</cac:LineItem>
+		<cac:SellerSubstitutedLineItem>
+			<cbc:ID>3</cbc:ID>
+			<cac:Item>
+				<cbc:Name>Gipsskruv 3,9x25 1000-pack (ersättning)</cbc:Name>
+				<cac:SellersItemIdentification>
+					<cbc:ID>30880</cbc:ID>
+				</cac:SellersItemIdentification>
+				<cac:StandardItemIdentification>
+					<cbc:ID schemeID="0160">7350000123487</cbc:ID>
+				</cac:StandardItemIdentification>
+				<cac:CommodityClassification>
+					<cbc:ItemClassificationCode listID="STI" listVersionID="26.0801" name="Skruv">31161500</cbc:ItemClassificationCode>
+				</cac:CommodityClassification>
+				<cac:ClassifiedTaxCategory>
+					<cbc:ID>S</cbc:ID>
+					<cbc:Percent>25</cbc:Percent>
+					<cac:TaxScheme>
+						<cbc:ID>VAT</cbc:ID>
+					</cac:TaxScheme>
+				</cac:ClassifiedTaxCategory>
+				<cac:AdditionalItemProperty>
+					<cbc:Name>Ytbehandling</cbc:Name>
+					<cbc:Value>Svartfosfaterad</cbc:Value>
+				</cac:AdditionalItemProperty>
+				<cac:AdditionalItemProperty>
+					<cbc:Name>Förpackningsstorlek</cbc:Name>
+					<cbc:NameCode listID="IPNC">ConfigurationValue</cbc:NameCode>
+					<cbc:Value>1000 st</cbc:Value>
+					<cbc:ValueQuantity unitCode="H87">1000</cbc:ValueQuantity>
+					<cbc:ValueQualifier>Förpackning</cbc:ValueQualifier>
+				</cac:AdditionalItemProperty>
+			</cac:Item>
+		</cac:SellerSubstitutedLineItem>
+		<cac:OrderLineReference>
+			<cbc:LineID>3</cbc:LineID>
+		</cac:OrderLineReference>
+	</cac:OrderLine>
+	<cac:OrderLine>
+		<cac:LineItem>
+			<cbc:ID>4</cbc:ID>
+			<cbc:LineStatusCode>5</cbc:LineStatusCode>
+			<cac:Item>
+				<cbc:Name>Fogskum 750 ml</cbc:Name>
+				<cac:SellersItemIdentification>
+					<cbc:ID>50210</cbc:ID>
+				</cac:SellersItemIdentification>
+			</cac:Item>
+		</cac:LineItem>
+		<cac:OrderLineReference>
+			<cbc:LineID>4</cbc:LineID>
+		</cac:OrderLineReference>
+	</cac:OrderLine>
+</OrderResponse>

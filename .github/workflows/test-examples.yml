@@ -1,0 +1,44 @@
+name: Testa exempelfiler
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check-examples:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [se, en, pl]
+    name: Exempelfiler (${{ matrix.lang }})
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install lxml
+      run: pip install lxml
+
+    # Fails only on transformation errors. Add --strict to also fail on missing elements/business terms.
+    - name: Run check_examples.py
+      run: python tests/check_examples.py --lang ${{ matrix.lang }} --report rapport-${{ matrix.lang }}.md
+
+    - name: Add report to job summary
+      if: always()
+      run: |
+        if [ -f rapport-${{ matrix.lang }}.md ]; then cat rapport-${{ matrix.lang }}.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+    - name: Upload report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: rapport-${{ matrix.lang }}
+        path: rapport-${{ matrix.lang }}.md
+        if-no-files-found: ignore

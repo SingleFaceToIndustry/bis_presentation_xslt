@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Exempelfil för Stylesheet_BIS-BILLING-3_Invoice+CreditNote.xsl
+	Peppol BIS Billing 3 - Invoice
+	Faktura för leveransen av order PO-2026-0842 (se Order.xml och DespatchAdvice.xml).
+	Innehåller rabatt på radnivå, avgift och rabatt på dokumentnivå samt betalning via bankgiro.
+	Alla organisationer, personer och nummer är påhittade.
+-->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+	xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+	xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+	<cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+	<cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+	<cbc:ID>F2026-10457</cbc:ID>
+	<cbc:IssueDate>2026-11-30</cbc:IssueDate>
+	<cbc:DueDate>2026-12-30</cbc:DueDate>
+	<cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+	<cbc:Note>Vid betalning efter förfallodagen debiteras dröjsmålsränta enligt räntelagen.</cbc:Note>
+	<cbc:DocumentCurrencyCode>SEK</cbc:DocumentCurrencyCode>
+	<cbc:AccountingCost>Projekt 2026-14 Kv. Linden</cbc:AccountingCost>
+	<cbc:BuyerReference>4711-LINDEN</cbc:BuyerReference>
+	<cac:InvoicePeriod>
+		<cbc:StartDate>2026-11-01</cbc:StartDate>
+		<cbc:EndDate>2026-11-30</cbc:EndDate>
+		<cbc:DescriptionCode>35</cbc:DescriptionCode>
+	</cac:InvoicePeriod>
+	<cac:OrderReference>
+		<cbc:ID>PO-2026-0842</cbc:ID>
+		<cbc:SalesOrderID>SO-118734</cbc:SalesOrderID>
+	</cac:OrderReference>
+	<cac:BillingReference>
+		<cac:InvoiceDocumentReference>
+			<cbc:ID>F2026-10301</cbc:ID>
+			<cbc:IssueDate>2026-11-24</cbc:IssueDate>
+		</cac:InvoiceDocumentReference>
+	</cac:BillingReference>
+	<cac:DespatchDocumentReference>
+		<cbc:ID>FS-552019</cbc:ID>
+	</cac:DespatchDocumentReference>
+	<cac:ReceiptDocumentReference>
+		<cbc:ID>MOTT-2026-1188</cbc:ID>
+	</cac:ReceiptDocumentReference>
+	<cac:OriginatorDocumentReference>
+		<cbc:ID>ANB-2026-07</cbc:ID>
+	</cac:OriginatorDocumentReference>
+	<cac:ContractDocumentReference>
+		<cbc:ID>AVT-2025-017</cbc:ID>
+	</cac:ContractDocumentReference>
+	<cac:AdditionalDocumentReference>
+		<cbc:ID>FRAKTSEDEL-88412</cbc:ID>
+		<cbc:DocumentDescription>Kvitterad fraktsedel</cbc:DocumentDescription>
+		<cac:Attachment>
+			<cac:ExternalReference>
+				<cbc:URI>https://spara.snabbfrakt-norr.example.se/88412</cbc:URI>
+			</cac:ExternalReference>
+		</cac:Attachment>
+	</cac:AdditionalDocumentReference>
+	<cac:AdditionalDocumentReference>
+		<cbc:ID schemeID="ATS">LINDEN-HUS-A</cbc:ID>
+		<cbc:DocumentTypeCode>130</cbc:DocumentTypeCode>
+	</cac:AdditionalDocumentReference>
+	<cac:AdditionalDocumentReference>
+		<cbc:ID>FS-552019-KVITT</cbc:ID>
+		<cbc:DocumentDescription>Kvitterad följesedel</cbc:DocumentDescription>
+		<cac:Attachment>
+			<cbc:EmbeddedDocumentBinaryObject mimeCode="application/pdf" filename="Foljesedel_FS-552019.pdf">JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZy9QYWdlcyAyIDAgUj4+ZW5kb2JqCjIgMCBvYmo8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PmVuZG9iagozIDAgb2JqPDwvVHlwZS9QYWdlL1BhcmVudCAyIDAgUi9NZWRpYUJveFswIDAgNTk1IDg0Ml0vQ29udGVudHMgNCAwIFIvUmVzb3VyY2VzPDwvRm9udDw8L0YxIDUgMCBSPj4+Pj4+ZW5kb2JqCjQgMCBvYmo8PC9MZW5ndGggNDQ+PnN0cmVhbQpCVCAvRjEgMTggVGYgNzIgNzcwIFRkIChFeGVtcGVsYmlsYWdhKSBUaiBFVAplbmRzdHJlYW0gZW5kb2JqCjUgMCBvYmo8PC9UeXBlL0ZvbnQvU3VidHlwZS9UeXBlMS9CYXNlRm9udC9IZWx2ZXRpY2E+PmVuZG9iagp0cmFpbGVyPDwvUm9vdCAxIDAgUj4+CiUlRU9GCg==</cbc:EmbeddedDocumentBinaryObject>
+		</cac:Attachment>
+	</cac:AdditionalDocumentReference>
+	<cac:ProjectReference>
+		<cbc:ID>PRJ-LINDEN</cbc:ID>
+	</cac:ProjectReference>
+	<cac:AccountingSupplierParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0007">5561234567</cbc:EndpointID>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="0088">7359990000105</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name>Bygghandel Mälardalen</cbc:Name>
+			</cac:PartyName>
+			<cac:PostalAddress>
+				<cbc:StreetName>Verkstadsgatan 12</cbc:StreetName>
+				<cbc:AdditionalStreetName>Kontorshuset</cbc:AdditionalStreetName>
+				<cbc:CityName>Västerås</cbc:CityName>
+				<cbc:PostalZone>721 30</cbc:PostalZone>
+				<cbc:CountrySubentity>Västmanland</cbc:CountrySubentity>
+				<cac:AddressLine>
+					<cbc:Line>Ekonomiavdelningen</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>SE556123456701</cbc:CompanyID>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>Godkänd för F-skatt</cbc:CompanyID>
+				<cac:TaxScheme>
+					<cbc:ID>TAX</cbc:ID>
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Bygghandel Mälardalen AB</cbc:RegistrationName>
+				<cbc:CompanyID schemeID="0007">5561234567</cbc:CompanyID>
+				<cbc:CompanyLegalForm>Säte: Västerås</cbc:CompanyLegalForm>
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Name>Kundreskontra</cbc:Name>
+				<cbc:Telephone>+46 21 400 10 20</cbc:Telephone>
+				<cbc:ElectronicMail>faktura@bygghandel-malardalen.example.se</cbc:ElectronicMail>
+			</cac:Contact>
+		</cac:Party>
+	</cac:AccountingSupplierParty>
+	<cac:AccountingCustomerParty>
+		<cac:Party>
+			<cbc:EndpointID schemeID="0007">5569876542</cbc:EndpointID>
+			<cac:PartyIdentification>
+				<cbc:ID schemeID="0088">7359990000204</cbc:ID>
+			</cac:PartyIdentification>
+			<cac:PartyName>
+				<cbc:Name>Byggbolaget Norrland</cbc:Name>
+			</cac:PartyName>
+			<cac:PostalAddress>
+				<cbc:StreetName>FE 4711</cbc:StreetName>
+				<cbc:AdditionalStreetName>Box 123</cbc:AdditionalStreetName>
+				<cbc:CityName>Sundsvall</cbc:CityName>
+				<cbc:PostalZone>851 85</cbc:PostalZone>
+				<cbc:CountrySubentity>Västernorrland</cbc:CountrySubentity>
+				<cac:AddressLine>
+					<cbc:Line>Ekonomiavdelningen</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:PostalAddress>
+			<cac:PartyTaxScheme>
+				<cbc:CompanyID>SE556987654201</cbc:CompanyID>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:PartyTaxScheme>
+			<cac:PartyLegalEntity>
+				<cbc:RegistrationName>Byggbolaget Norrland AB</cbc:RegistrationName>
+				<cbc:CompanyID schemeID="0007">5569876542</cbc:CompanyID>
+			</cac:PartyLegalEntity>
+			<cac:Contact>
+				<cbc:Name>Anna Lindqvist</cbc:Name>
+				<cbc:Telephone>+46 60 123 45 00</cbc:Telephone>
+				<cbc:ElectronicMail>anna.lindqvist@byggbolaget-norrland.example.se</cbc:ElectronicMail>
+			</cac:Contact>
+		</cac:Party>
+	</cac:AccountingCustomerParty>
+	<cac:Delivery>
+		<cbc:ActualDeliveryDate>2026-11-26</cbc:ActualDeliveryDate>
+		<cac:DeliveryLocation>
+			<cbc:ID schemeID="0088">7359990000303</cbc:ID>
+			<cac:Address>
+				<cbc:StreetName>Linvägen 3</cbc:StreetName>
+				<cbc:AdditionalStreetName>Grind 2</cbc:AdditionalStreetName>
+				<cbc:CityName>Sundsvall</cbc:CityName>
+				<cbc:PostalZone>856 50</cbc:PostalZone>
+				<cbc:CountrySubentity>Västernorrland</cbc:CountrySubentity>
+				<cac:AddressLine>
+					<cbc:Line>Lossningsplats vid bodetablering</cbc:Line>
+				</cac:AddressLine>
+				<cac:Country>
+					<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+				</cac:Country>
+			</cac:Address>
+		</cac:DeliveryLocation>
+		<cac:DeliveryParty>
+			<cac:PartyName>
+				<cbc:Name>Arbetsplats Kv. Linden</cbc:Name>
+			</cac:PartyName>
+		</cac:DeliveryParty>
+	</cac:Delivery>
+	<cac:PaymentMeans>
+		<cbc:PaymentMeansCode name="Kreditöverföring">30</cbc:PaymentMeansCode>
+		<cbc:PaymentID>1045726</cbc:PaymentID>
+		<cac:PayeeFinancialAccount>
+			<cbc:ID>50501055</cbc:ID>
+			<cbc:Name>Bygghandel Mälardalen AB</cbc:Name>
+			<cac:FinancialInstitutionBranch>
+				<cbc:ID>SE:BANKGIRO</cbc:ID>
+			</cac:FinancialInstitutionBranch>
+		</cac:PayeeFinancialAccount>
+	</cac:PaymentMeans>
+	<cac:PaymentTerms>
+		<cbc:Note>30 dagar netto. Dröjsmålsränta enligt räntelagen.</cbc:Note>
+	</cac:PaymentTerms>
+	<cac:AllowanceCharge>
+		<cbc:ChargeIndicator>true</cbc:ChargeIndicator>
+		<cbc:AllowanceChargeReasonCode>FC</cbc:AllowanceChargeReasonCode>
+		<cbc:AllowanceChargeReason>Frakt med kranbil</cbc:AllowanceChargeReason>
+		<cbc:Amount currencyID="SEK">650.00</cbc:Amount>
+		<cac:TaxCategory>
+			<cbc:ID>S</cbc:ID>
+			<cbc:Percent>25</cbc:Percent>
+			<cac:TaxScheme>
+				<cbc:ID>VAT</cbc:ID>
+			</cac:TaxScheme>
+		</cac:TaxCategory>
+	</cac:AllowanceCharge>
+	<cac:AllowanceCharge>
+		<cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+		<cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode>
+		<cbc:AllowanceChargeReason>Projektrabatt 1,5 %</cbc:AllowanceChargeReason>
+		<cbc:MultiplierFactorNumeric>1.5</cbc:MultiplierFactorNumeric>
+		<cbc:Amount currencyID="SEK">311.43</cbc:Amount>
+		<cbc:BaseAmount currencyID="SEK">20762.00</cbc:BaseAmount>
+		<cac:TaxCategory>
+			<cbc:ID>S</cbc:ID>
+			<cbc:Percent>25</cbc:Percent>
+			<cac:TaxScheme>
+				<cbc:ID>VAT</cbc:ID>
+			</cac:TaxScheme>
+		</cac:TaxCategory>
+	</cac:AllowanceCharge>
+	<cac:TaxTotal>
+		<cbc:TaxAmount currencyID="SEK">5275.14</cbc:TaxAmount>
+		<cac:TaxSubtotal>
+			<cbc:TaxableAmount currencyID="SEK">21100.57</cbc:TaxableAmount>
+			<cbc:TaxAmount currencyID="SEK">5275.14</cbc:TaxAmount>
+			<cac:TaxCategory>
+				<cbc:ID>S</cbc:ID>
+				<cbc:Percent>25</cbc:Percent>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:TaxCategory>
+		</cac:TaxSubtotal>
+	</cac:TaxTotal>
+	<cac:LegalMonetaryTotal>
+		<cbc:LineExtensionAmount currencyID="SEK">20762.00</cbc:LineExtensionAmount>
+		<cbc:TaxExclusiveAmount currencyID="SEK">21100.57</cbc:TaxExclusiveAmount>
+		<cbc:TaxInclusiveAmount currencyID="SEK">26375.71</cbc:TaxInclusiveAmount>
+		<cbc:AllowanceTotalAmount currencyID="SEK">311.43</cbc:AllowanceTotalAmount>
+		<cbc:ChargeTotalAmount currencyID="SEK">650.00</cbc:ChargeTotalAmount>
+		<cbc:PrepaidAmount currencyID="SEK">5000.00</cbc:PrepaidAmount>
+		<cbc:PayableRoundingAmount currencyID="SEK">0.29</cbc:PayableRoundingAmount>
+		<cbc:PayableAmount currencyID="SEK">21376.00</cbc:PayableAmount>
+	</cac:LegalMonetaryTotal>
+	<cac:InvoiceLine>
+		<cbc:ID>1</cbc:ID>
+		<cbc:Note>Levererat på pall med regnskydd</cbc:Note>
+		<cbc:InvoicedQuantity unitCode="H87">120</cbc:InvoicedQuantity>
+		<cbc:LineExtensionAmount currencyID="SEK">10740.00</cbc:LineExtensionAmount>
+		<cbc:AccountingCost>Etapp 1 - Innerväggar</cbc:AccountingCost>
+		<cac:OrderLineReference>
+			<cbc:LineID>1</cbc:LineID>
+		</cac:OrderLineReference>
+		<cac:DocumentReference>
+			<cbc:ID schemeID="ATS">LINDEN-HUS-A-PLAN1</cbc:ID>
+			<cbc:DocumentTypeCode>130</cbc:DocumentTypeCode>
+		</cac:DocumentReference>
+		<cac:Item>
+			<cbc:Description>Gipsskiva normal GN13, 13 x 1200 x 2500 mm, rak kant</cbc:Description>
+			<cbc:Name>Gipsskiva GN13 1200x2500</cbc:Name>
+			<cac:BuyersItemIdentification>
+				<cbc:ID>B-GIPS-13</cbc:ID>
+			</cac:BuyersItemIdentification>
+			<cac:SellersItemIdentification>
+				<cbc:ID>10045</cbc:ID>
+			</cac:SellersItemIdentification>
+			<cac:StandardItemIdentification>
+				<cbc:ID schemeID="0160">7350000123456</cbc:ID>
+			</cac:StandardItemIdentification>
+			<cac:OriginCountry>
+				<cbc:IdentificationCode>SE</cbc:IdentificationCode>
+			</cac:OriginCountry>
+			<cac:CommodityClassification>
+				<cbc:ItemClassificationCode listID="STI" listVersionID="26.0801">30161509</cbc:ItemClassificationCode>
+			</cac:CommodityClassification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID>
+				<cbc:Percent>25</cbc:Percent>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+			<cac:AdditionalItemProperty>
+				<cbc:Name>Tjocklek</cbc:Name>
+				<cbc:Value>13 mm</cbc:Value>
+			</cac:AdditionalItemProperty>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="SEK">89.50</cbc:PriceAmount>
+			<cbc:BaseQuantity unitCode="H87">1</cbc:BaseQuantity>
+			<cac:AllowanceCharge>
+				<cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+				<cbc:Amount currencyID="SEK">10.00</cbc:Amount>
+				<cbc:BaseAmount currencyID="SEK">99.50</cbc:BaseAmount>
+			</cac:AllowanceCharge>
+		</cac:Price>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>2</cbc:ID>
+		<cbc:InvoicedQuantity unitCode="MTR">250</cbc:InvoicedQuantity>
+		<cbc:LineExtensionAmount currencyID="SEK">7600.00</cbc:LineExtensionAmount>
+		<cbc:AccountingCost>Etapp 1 - Innerväggar</cbc:AccountingCost>
+		<cac:InvoicePeriod>
+			<cbc:StartDate>2026-11-26</cbc:StartDate>
+			<cbc:EndDate>2026-11-26</cbc:EndDate>
+		</cac:InvoicePeriod>
+		<cac:OrderLineReference>
+			<cbc:LineID>2</cbc:LineID>
+		</cac:OrderLineReference>
+		<cac:AllowanceCharge>
+			<cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+			<cbc:AllowanceChargeReasonCode>95</cbc:AllowanceChargeReasonCode>
+			<cbc:AllowanceChargeReason>Volymrabatt 5 %</cbc:AllowanceChargeReason>
+			<cbc:MultiplierFactorNumeric>5</cbc:MultiplierFactorNumeric>
+			<cbc:Amount currencyID="SEK">400.00</cbc:Amount>
+			<cbc:BaseAmount currencyID="SEK">8000.00</cbc:BaseAmount>
+		</cac:AllowanceCharge>
+		<cac:Item>
+			<cbc:Description>Konstruktionsvirke C24, 45 x 95 mm, hyvlat</cbc:Description>
+			<cbc:Name>Regel 45x95 C24</cbc:Name>
+			<cac:BuyersItemIdentification>
+				<cbc:ID>B-REGEL-4595</cbc:ID>
+			</cac:BuyersItemIdentification>
+			<cac:SellersItemIdentification>
+				<cbc:ID>20310</cbc:ID>
+			</cac:SellersItemIdentification>
+			<cac:StandardItemIdentification>
+				<cbc:ID schemeID="0160">7350000123463</cbc:ID>
+			</cac:StandardItemIdentification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID>
+				<cbc:Percent>25</cbc:Percent>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="SEK">32.00</cbc:PriceAmount>
+			<cbc:BaseQuantity unitCode="MTR">1</cbc:BaseQuantity>
+		</cac:Price>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>3</cbc:ID>
+		<cbc:InvoicedQuantity unitCode="XPK">6</cbc:InvoicedQuantity>
+		<cbc:LineExtensionAmount currencyID="SEK">1470.00</cbc:LineExtensionAmount>
+		<cac:OrderLineReference>
+			<cbc:LineID>3</cbc:LineID>
+		</cac:OrderLineReference>
+		<cac:Item>
+			<cbc:Name>Gipsskruv 3,9x25 1000-pack (ersättning)</cbc:Name>
+			<cac:SellersItemIdentification>
+				<cbc:ID>30880</cbc:ID>
+			</cac:SellersItemIdentification>
+			<cac:StandardItemIdentification>
+				<cbc:ID schemeID="0160">7350000123487</cbc:ID>
+			</cac:StandardItemIdentification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID>
+				<cbc:Percent>25</cbc:Percent>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="SEK">245.00</cbc:PriceAmount>
+			<cbc:BaseQuantity unitCode="XPK">1</cbc:BaseQuantity>
+		</cac:Price>
+	</cac:InvoiceLine>
+	<cac:InvoiceLine>
+		<cbc:ID>4</cbc:ID>
+		<cbc:Note>Delleverans 8 av 12. Resterande faktureras vid leverans.</cbc:Note>
+		<cbc:InvoicedQuantity unitCode="H87">8</cbc:InvoicedQuantity>
+		<cbc:LineExtensionAmount currencyID="SEK">952.00</cbc:LineExtensionAmount>
+		<cac:OrderLineReference>
+			<cbc:LineID>4</cbc:LineID>
+		</cac:OrderLineReference>
+		<cac:Item>
+			<cbc:Name>Fogskum 750 ml</cbc:Name>
+			<cac:SellersItemIdentification>
+				<cbc:ID>50210</cbc:ID>
+			</cac:SellersItemIdentification>
+			<cac:StandardItemIdentification>
+				<cbc:ID schemeID="0160">7350000123500</cbc:ID>
+			</cac:StandardItemIdentification>
+			<cac:ClassifiedTaxCategory>
+				<cbc:ID>S</cbc:ID>
+				<cbc:Percent>25</cbc:Percent>
+				<cac:TaxScheme>
+					<cbc:ID>VAT</cbc:ID>
+				</cac:TaxScheme>
+			</cac:ClassifiedTaxCategory>
+		</cac:Item>
+		<cac:Price>
+			<cbc:PriceAmount currencyID="SEK">119.00</cbc:PriceAmount>
+			<cbc:BaseQuantity unitCode="H87">1</cbc:BaseQuantity>
+		</cac:Price>
+	</cac:InvoiceLine>
+</Invoice>

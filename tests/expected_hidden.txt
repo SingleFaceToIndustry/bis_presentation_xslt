@@ -1,0 +1,9 @@
+# Sökvägar (glob-mönster mot sökvägen i rapporten) som får saknas i utdata utan att räknas som fel.
+# Allt efter '#' på en rad är en förklaring som visas i rapporten.
+# Ta bort en rad om stylesheetet ska börja visa elementet.
+
+*/@currencyID                                   # Belopp visas med dokumentvalutan (BT-5), inte med varje belopps currencyID
+*/cac:PartyTaxScheme/cac:TaxScheme/cbc:ID       # Fast värde VAT
+*/cac:ClassifiedTaxCategory/cac:TaxScheme/cbc:ID # Fast värde VAT
+*/cac:DocumentReference/cbc:DocumentTypeCode    # Fast värde 130 (objektidentifierare)
+/DespatchAdvice/cac:DespatchLine/cac:Shipment/cbc:ID # Fast värde NA enligt Peppol
