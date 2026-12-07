@@ -430,19 +430,17 @@ def main():
       "(kod som översätts, formaterat belopp, villkor); **saknas** = syns inte och påverkar inte utdata; "
       "**väntat** = saknas men står i `tests/expected_hidden.txt`.\n")
     if args.output:
-        w("Visualiseringarna finns i `index.html` och i katalogen `html/` bredvid den här rapporten.\n")
+        w("Visualiseringarna finns i `index.html` (en fristående fil med alla visualiseringar) och som separata filer i `html/`.\n")
     w("## Element och attribut\n")
     w("Täckning = (visas + indirekt) / (totalt − väntat).\n")
-    w("| Fil | Totalt | Visas | Indirekt | Väntat | Saknas | Täckning |" + (" Visualisering |" if args.output else "")
-      + "\n|---|---|---|---|---|---|---|" + ("---|" if args.output else ""))
+    w("| Fil | Totalt | Visas | Indirekt | Väntat | Saknas | Täckning |\n|---|---|---|---|---|---|---|")
     for res in results:
-        link = f" [{res['html_name']}](html/{res['html_name']}) |" if args.output and res["html"] else (" |" if args.output else "")
         if res["errors"]:
-            w(f"| {res['name']} | TRANSFORMATIONSFEL | | | | | |" + link)
+            w(f"| {res['name']} | TRANSFORMATIONSFEL | | | | | |")
         else:
             c = res["cnt"]
             w(f"| {res['name']} | {len(res['items'])} | {c['visas']} | {c['indirekt']} | {c['väntat']} | "
-              f"{c['saknas']} | {res['pct']:.0f} % |" + link)
+              f"{c['saknas']} | {res['pct']:.0f} % |")
     for res in results:
         if res["errors"]:
             w(f"\n## {res['name']}\n\nTransformationsfel:\n\n" + "\n".join(f"- {e}" for e in res["errors"]))
@@ -528,8 +526,9 @@ def main():
                       + "".join(f"<tr><td><code>{esc(i['path'])}</code></td><td>{esc(i.get('reason', ''))}</td></tr>"
                                 for i in exp) + "</table></details>")
             if res["html"]:
-                a(f"<h3>Visualisering</h3><p><a href='html/{esc(res['html_name'])}' target='_blank'>Öppna i eget fönster</a></p>"
-                  f"<iframe src='html/{esc(res['html_name'])}' title='{esc(res['name'])}' loading='lazy'></iframe>")
+                # srcdoc embeds the whole visualization, so index.html works on its own (e.g. opened straight from the zip)
+                a(f"<h3>Visualisering</h3><p><small>Finns även som separat fil: <code>html/{esc(res['html_name'])}</code></small></p>"
+                  f"<iframe srcdoc=\"{esc(res['html'])}\" title='{esc(res['name'])}'></iframe>")
         a(f"<h2 id='bt'>Business terms (ledtexter)</h2><p>Stylesheetsen anropar LabelName med {n_used} olika BT-id. "
           "Ett id som saknas i Headlines-BT_&lt;språk&gt;.xml ger tom ledtext.</p>"
           "<table><tr><th>Språk</th><th>Saknas</th><th>Tom text</th></tr>")

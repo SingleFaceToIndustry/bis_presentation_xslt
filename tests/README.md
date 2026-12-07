@@ -14,7 +14,8 @@ Kör exempelfilerna i `examples/` genom `Stylesheet_BIS-Combined.xsl` och rappor
 
 Med `--output KATALOG` skrivs även visualiseringarna:
 
-- `index.html` – rapporten med varje exempels visualisering inbäddad under dess resultat
+- `index.html` – rapporten med varje exempels visualisering inbäddad under dess resultat. Filen är fristående
+  (visualiseringarna ligger i själva filen), så den kan öppnas direkt ur artefaktens zip-fil.
 - `html/<exempel>.html` – visualiseringen av varje exempelfil, som den genereras av stylesheetet
 - `rapport.md` – samma rapport som markdown
 
@@ -49,6 +50,7 @@ Text efter `#` är en förklaring. Ta bort en rad när stylesheetet ska börja v
 
 `.github/workflows/test-examples.yml` kör testet vid varje push och pull request, en gång per språk
 (`se`, `en`, `pl`). Rapporten visas som sammanfattning på körningen. Rapporten och visualiseringarna laddas
-upp som artefakten `testresultat-<språk>`; packa upp den och öppna `index.html`.
+upp som artefakten `testresultat-<språk>`. Sammanfattningen på körningen har en länk till artefakten;
+ladda ner den och öppna `index.html`.
 Jobbet fallerar bara vid transformationsfel. Lägg till `--strict` i steget *Run check_examples.py*
 om det även ska fallera när element eller business terms saknas.

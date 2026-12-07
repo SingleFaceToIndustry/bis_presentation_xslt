@@ -16,10 +16,10 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v6
       with:
         python-version: '3.12'
 
@@ -30,20 +30,24 @@ jobs:
     - name: Run check_examples.py
       run: python tests/check_examples.py --lang ${{ matrix.lang }} --output testresultat-${{ matrix.lang }}
 
-    - name: Add report to job summary
-      if: always()
-      run: |
-        if [ -f testresultat-${{ matrix.lang }}/rapport.md ]; then
-          cat testresultat-${{ matrix.lang }}/rapport.md >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "Visualiseringarna finns i artefakten **testresultat-${{ matrix.lang }}** (öppna index.html)." >> "$GITHUB_STEP_SUMMARY"
-        fi
-
-    # index.html = report with every example's visualization embedded; html/ = one visualization per example
+    # index.html = report with every example's visualization embedded (self-contained, works opened straight from the zip)
+    # html/ = one visualization per example
     - name: Upload results and visualizations
+      id: upload
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: testresultat-${{ matrix.lang }}
         path: testresultat-${{ matrix.lang }}/
         if-no-files-found: ignore
+
+    - name: Add report to job summary
+      if: always()
+      run: |
+        if [ -f testresultat-${{ matrix.lang }}/rapport.md ]; then
+          if [ -n "${{ steps.upload.outputs.artifact-url }}" ]; then
+            echo "**Visualiseringar:** [ladda ner testresultat-${{ matrix.lang }}](${{ steps.upload.outputs.artifact-url }}) och öppna \`index.html\`." >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cat testresultat-${{ matrix.lang }}/rapport.md >> "$GITHUB_STEP_SUMMARY"
+        fi
